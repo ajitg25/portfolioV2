@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 import Hero from './components/Hero';
 import EducationExperience from './components/EducationExperience';
@@ -70,6 +71,7 @@ function App() {
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
       {activeSection !== 'contact' && <Contact />}
+      <Analytics />
     </div>
   );
 }
