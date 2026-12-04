@@ -1,4 +1,10 @@
 .app {
   min-height: 100vh;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-page);
+}
+
+.main-content {
+  flex: 1;
 }

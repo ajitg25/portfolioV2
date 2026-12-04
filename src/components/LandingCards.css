@@ -1,209 +1,95 @@
-.landing-cards-simple {
-    min-height: 90vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(180deg, rgba(102, 126, 234, 0.05) 0%, rgba(245, 87, 108, 0.05) 100%);
-    padding: 0rem 0;
+.landing-bento {
+  padding: 2rem 0 4rem;
 }
 
-.container {
-    width: 100%;
-    max-width: 1800px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 0.5rem;
-    margin-bottom: 0.5rem;
+.landing-bento-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
 }
 
-.section-header {
-    text-align: center;
-    margin-bottom: 4rem;
+.landing-bento-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
 }
 
-.section-header h2 {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
-    background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.landing-bento-header .section-description {
+  font-size: 0.9375rem;
 }
 
-.section-description {
-    color: var(--text-secondary);
-    font-size: 1.2rem;
+.bento-nav-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 1.35rem;
+  cursor: pointer;
 }
 
-.cards-grid {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    width: 100%;
-    padding: 1rem;
-    perspective: 1000px;
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
+.bento-nav-card:hover {
+  transform: translateY(-2px);
 }
 
-.simple-card {
-    width: 380px;
-    height: 550px;
-    position: relative;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+.bento-nav-card:hover .bento-nav-arrow {
+  color: var(--accent-text);
+  transform: translate(2px, -2px);
 }
 
-@media (min-width: 769px) {
-    .simple-card:hover {
-        transform: translateY(-15px);
-        z-index: 10;
-    }
+.bento-nav-card:hover .bento-nav-icon {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
 }
 
-.card-content {
-    width: 100%;
-    height: 100%;
-    padding: var(--spacing-xl);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: border-color 0.3s ease, background 0.3s ease;
+.bento-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
 }
 
-/* Gradient border effect */
-.card-content::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: var(--card-gradient);
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
+.bento-nav-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
 }
 
-@media (min-width: 769px) {
-    .simple-card:hover .card-content {
-        border-color: rgba(255, 255, 255, 0.3);
-        background: rgba(255, 255, 255, 0.07);
-        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-    }
-
-    .simple-card:hover .card-content::before {
-        opacity: 1;
-    }
+.bento-nav-arrow {
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
-.card-emoji {
-    font-size: 6rem;
-    margin-bottom: var(--spacing-lg);
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-    transition: transform 0.3s ease;
+.bento-nav-question {
+  font-size: 1.025rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+  line-height: 1.35;
 }
 
-@media (min-width: 769px) {
-    .simple-card:hover .card-emoji {
-        transform: scale(1.1);
-    }
+.bento-nav-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
 }
 
-.card-question {
-    font-size: 1.5rem;
-    color: var(--text-primary);
-    margin: 0 0 var(--spacing-sm) 0;
-    line-height: 1.4;
-    font-weight: 700;
+.bento-nav-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.card-subtitle {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-    margin: 0;
-    font-weight: 500;
-}
-
-.card-arrow {
-    margin-top: var(--spacing-xl);
-    padding: 0.75rem 1.5rem;
-    background: var(--card-gradient);
-    color: white;
-    border-radius: 30px;
-    font-size: 1rem;
-    font-weight: 600;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.3s ease;
-}
-
-@media (min-width: 769px) {
-    .simple-card:hover .card-arrow {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Responsive Breakpoints */
-
-/* Large Laptops */
-@media (max-width: 1600px) {
-    .cards-grid {
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 2rem;
-        flex-wrap: nowrap;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    .cards-grid::-webkit-scrollbar {
-        display: none;
-    }
-
-    .simple-card {
-        flex: 0 0 auto;
-        scroll-snap-align: center;
-        /* Keep them big even on laptop scroll */
-        width: 350px;
-        height: 500px;
-    }
-
-    .card-arrow {
-        opacity: 1;
-        transform: translateY(0);
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-}
-
-/* Tablets/Mobile */
-@media (max-width: 768px) {
-    .simple-card {
-        width: 280px;
-        height: 400px;
-    }
-
-    .card-emoji {
-        font-size: 4rem;
-    }
-
-    .card-question {
-        font-size: 1.2rem;
-    }
+.bento-wide-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
 }

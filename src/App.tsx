@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
 import './App.css';
 import Hero from './components/Hero';
-import Education from './components/Education';
+import EducationExperience from './components/EducationExperience';
 import Skills from './components/Skills';
+import Freelance from './components/Freelance';
 import Hackathons from './components/Hackathons';
-import Internships from './components/Internships';
 import Contact from './components/Contact';
 import Navbar from './components/Navbar';
-import GridBackground from './components/GridBackground';
 import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
@@ -18,7 +17,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 16);
     };
 
     const handleHashChange = () => {
@@ -27,7 +26,6 @@ function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Set initial state based on current hash
     handleHashChange();
 
     window.addEventListener('scroll', handleScroll);
@@ -42,13 +40,14 @@ function App() {
   const renderContent = () => {
     switch (activeSection) {
       case 'education':
-        return <Education />;
+      case 'internships':
+        return <EducationExperience />;
       case 'skills':
         return <Skills />;
+      case 'freelance':
+        return <Freelance />;
       case 'hackathons':
         return <Hackathons />;
-      case 'internships':
-        return <Internships />;
       case 'contact':
         return <Contact />;
       case 'hobbies':
@@ -68,10 +67,8 @@ function App() {
 
   return (
     <div className="app">
-      <GridBackground />
-      <Navbar scrolled={scrolled} />
-      {renderContent()}
-      {/* Show Contact section as footer on all pages except Contact page itself */}
+      <Navbar scrolled={scrolled} activeSection={activeSection} />
+      <main className="main-content">{renderContent()}</main>
       {activeSection !== 'contact' && <Contact />}
     </div>
   );
