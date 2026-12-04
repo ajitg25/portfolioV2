@@ -149,7 +149,6 @@ const Freelance = () => {
     <section id="freelance" className="freelance section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Client Work</span>
           <h2>Freelance Projects</h2>
           <p className="section-description">Professional client work and custom solutions</p>
         </div>
