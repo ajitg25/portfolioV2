@@ -4,7 +4,6 @@ import {
   BarChart3,
   Wind,
   Handshake,
-  MapPin,
   ExternalLink,
   Github,
   Check,
@@ -15,7 +14,6 @@ import './Building.css';
 interface BuildingProject {
   role: string;
   name: string;
-  location: string;
   period: string;
   type: string;
   link?: string;
@@ -31,7 +29,6 @@ const Building = () => {
     {
       role: 'Creator & Developer',
       name: 'Maskit',
-      location: 'Remote',
       period: '2026',
       type: 'Web Application',
       link: 'https://www.maskit.space',
@@ -58,7 +55,6 @@ const Building = () => {
     {
       role: 'Creator & Developer',
       name: 'LetsCopy',
-      location: 'Remote',
       period: '2025',
       type: 'Productivity Tool',
       description:
@@ -75,7 +71,6 @@ const Building = () => {
     {
       role: 'Ideator & Developer',
       name: 'Twitter-X Analytics',
-      location: 'Remote',
       period: '2025',
       type: 'Web Application',
       link: 'https://twitter-x-analytics.streamlit.app',
@@ -93,7 +88,6 @@ const Building = () => {
     {
       role: 'Open Source Contributor',
       name: 'Apache Airflow',
-      location: 'Remote',
       period: '2024',
       type: 'Open Source',
       link: 'https://github.com/apache/airflow',
@@ -110,7 +104,6 @@ const Building = () => {
     {
       role: 'Technical Partner',
       name: 'Your Next Big Idea',
-      location: 'Global',
       period: 'Future',
       type: 'Collaboration',
       isCollaboration: true,
@@ -169,11 +162,6 @@ const Building = () => {
                     </div>
                     <div className="project-info">
                       <span className="project-role-label">{project.role}</span>
-                      <span className="meta-dot">•</span>
-                      <span className="location">
-                        <MapPin size={13} />
-                        {project.location}
-                      </span>
                     </div>
                   </div>
                 </div>

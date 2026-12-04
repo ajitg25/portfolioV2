@@ -109,7 +109,6 @@ const Contact = () => {
     <section id="contact" className="contact section">
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Contact</span>
           <h2>Get In Touch</h2>
           <p className="section-description">
             Let's connect and discuss opportunities or collaborations

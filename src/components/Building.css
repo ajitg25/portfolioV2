@@ -89,13 +89,6 @@
   font-weight: 500;
 }
 
-.location {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  color: var(--text-muted);
-}
-
 .building-meta {
   display: flex;
   align-items: center;

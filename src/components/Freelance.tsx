@@ -3,7 +3,7 @@ import './Freelance.css';
 
 interface FreelanceProject {
   name: string;
-  client: string;
+  location: string;
   type: string;
   icon: React.ReactNode;
   description: string;
@@ -15,7 +15,7 @@ const Freelance = () => {
   const projects: FreelanceProject[] = [
     {
       name: 'Database Migration System',
-      client: 'Prowiz (Remote)',
+      location: 'Remote',
       type: 'DevOps & Automation',
       icon: <Terminal size={13} />,
       description:
@@ -37,7 +37,7 @@ const Freelance = () => {
     },
     {
       name: 'Dashboard Validator',
-      client: 'Prowiz (Remote)',
+      location: 'Remote',
       type: 'AI & Automation',
       icon: <Bot size={13} />,
       description:
@@ -62,7 +62,7 @@ const Freelance = () => {
     },
     {
       name: 'SQL Migration Tool',
-      client: 'Prowiz (Remote)',
+      location: 'Remote',
       type: 'Backend & Security',
       icon: <ShieldCheck size={13} />,
       description:
@@ -88,7 +88,7 @@ const Freelance = () => {
     },
     {
       name: 'SightShark User Registration System',
-      client: 'Prowiz (Remote)',
+      location: 'Remote',
       type: 'Cloud Infrastructure & Multi-Tenant SaaS',
       icon: <CloudCog size={13} />,
       description:
@@ -116,7 +116,7 @@ const Freelance = () => {
     },
     {
       name: 'Agency Portal Backend',
-      client: 'Prowiz (Remote)',
+      location: 'Remote',
       type: 'Microservices & Analytics',
       icon: <BarChart3 size={13} />,
       description:
@@ -161,7 +161,7 @@ const Freelance = () => {
                   {project.icon}
                   <span>{project.type}</span>
                 </span>
-                <span className="freelance-client-tag">{project.client}</span>
+                <span className="freelance-location-tag">{project.location}</span>
               </div>
 
               <h3 className="freelance-name">{project.name}</h3>

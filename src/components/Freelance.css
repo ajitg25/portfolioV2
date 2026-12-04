@@ -30,7 +30,7 @@
   border: 1px solid var(--accent-border);
 }
 
-.freelance-client-tag {
+.freelance-location-tag {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--text-muted);
