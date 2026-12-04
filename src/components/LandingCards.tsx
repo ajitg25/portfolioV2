@@ -16,37 +16,37 @@ const LandingCards = () => {
       icon: <GraduationCap size={18} />,
       question: 'Where did this guy study?',
       subtitle: 'Educational Background',
-      id: 'education',
+      path: '/experience',
     },
     {
       icon: <Trophy size={18} />,
       question: 'Has he won any hackathons?',
       subtitle: 'Projects & Competitions',
-      id: 'hackathons',
+      path: '/hackathons',
     },
     {
       icon: <Briefcase size={18} />,
       question: "What's his work experience?",
       subtitle: 'Internships & Jobs',
-      id: 'internships',
+      path: '/experience',
     },
     {
       icon: <Hammer size={18} />,
       question: 'What is he building?',
       subtitle: 'Solo Projects',
-      id: 'building',
+      path: '/building',
     },
     {
       icon: <Cpu size={18} />,
       question: 'What can he actually do?',
       subtitle: 'Technical Skills',
-      id: 'skills',
+      path: '/skills',
     },
     {
       icon: <Mountain size={18} />,
       question: 'Does he has a life or only tech?',
       subtitle: 'Hobbies & Interests',
-      id: 'hobbies',
+      path: '/hobbies',
     },
   ];
 
@@ -62,7 +62,7 @@ const LandingCards = () => {
 
         <div className="bento-nav-grid grid grid-3">
           {cards.map((card) => (
-            <a key={card.id} href={`#${card.id}`} className="bento-nav-card bento-card">
+            <a key={card.question} href={card.path} className="bento-nav-card bento-card">
               <div className="bento-nav-top">
                 <div className="bento-nav-icon">{card.icon}</div>
                 <ArrowUpRight size={16} className="bento-nav-arrow" />
@@ -72,7 +72,7 @@ const LandingCards = () => {
             </a>
           ))}
 
-          <a href="#freelance" className="bento-nav-card bento-nav-wide bento-card">
+          <a href="/freelance" className="bento-nav-card bento-nav-wide bento-card">
             <div className="bento-wide-left">
               <div className="bento-nav-icon">
                 <CloudCog size={18} />

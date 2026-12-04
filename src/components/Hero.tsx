@@ -25,11 +25,11 @@ const Hero = () => {
             </p>
 
             <div className="hero-buttons">
-              <a href="#hackathons" className="btn btn-primary">
+              <a href="/hackathons" className="btn btn-primary">
                 <span>View Projects</span>
                 <ArrowRight size={16} />
               </a>
-              <a href="#contact" className="btn btn-outline">
+              <a href="/contact" className="btn btn-outline">
                 <Mail size={16} />
                 <span>Get In Touch</span>
               </a>
@@ -40,6 +40,10 @@ const Hero = () => {
             <img
               src="/hero-mountains.jpg"
               alt="Minimalist ink sketch of mountains and pine trees"
+              width={1000}
+              height={671}
+              fetchPriority="high"
+              decoding="async"
               className="hero-illustration"
             />
           </div>

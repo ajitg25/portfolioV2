@@ -303,7 +303,7 @@ const EducationExperience = () => {
                   <Layers size={18} className="col-heading-icon" />
                   <h3>Key Skills</h3>
                 </div>
-                <a href="#skills" className="view-all-inline">
+                <a href="/skills" className="view-all-inline">
                   <span>All skills</span>
                   <ArrowRight size={14} />
                 </a>

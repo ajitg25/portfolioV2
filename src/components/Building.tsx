@@ -221,7 +221,7 @@ const Building = () => {
                 {project.isCollaboration && (
                   <div className="collaboration-action">
                     <a
-                      href="#contact"
+                      href="/contact"
                       className="btn btn-primary"
                       onClick={(e) => {
                         e.preventDefault();

@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Github, Linkedin, Mail } from 'lucide-react';
+import type { SectionId } from '../routes';
 import './Navbar.css';
 
 interface NavbarProps {
   scrolled: boolean;
-  activeSection: string;
+  activeSection: SectionId;
 }
 
 const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
@@ -17,15 +18,15 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
     };
   }, [isOpen]);
 
-  const navItems = [
-    { name: 'Home', id: 'home', matchIds: ['home'] },
-    { name: 'Experience', id: 'internships', matchIds: ['internships', 'education'] },
-    { name: 'Freelance', id: 'freelance', matchIds: ['freelance'] },
-    { name: 'Skills', id: 'skills', matchIds: ['skills'] },
-    { name: 'Building', id: 'building', matchIds: ['building'] },
-    { name: 'Hackathons', id: 'hackathons', matchIds: ['hackathons'] },
-    { name: 'Hobbies', id: 'hobbies', matchIds: ['hobbies'] },
-    { name: 'Contact', id: 'contact', matchIds: ['contact'] },
+  const navItems: { name: string; path: string; section: SectionId }[] = [
+    { name: 'Home', path: '/', section: 'home' },
+    { name: 'Experience', path: '/experience', section: 'experience' },
+    { name: 'Freelance', path: '/freelance', section: 'freelance' },
+    { name: 'Skills', path: '/skills', section: 'skills' },
+    { name: 'Building', path: '/building', section: 'building' },
+    { name: 'Hackathons', path: '/hackathons', section: 'hackathons' },
+    { name: 'Hobbies', path: '/hobbies', section: 'hobbies' },
+    { name: 'Contact', path: '/contact', section: 'contact' },
   ];
 
   const handleNavClick = () => {
@@ -83,7 +84,7 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        <a href="#home" className="logo" onClick={handleNavClick}>
+        <a href="/" className="logo" onClick={handleNavClick}>
           <span className="logo-text">Ajit Gupta</span>
           <span className="logo-dot">.</span>
         </a>
@@ -91,9 +92,9 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
         <div className={`nav-links ${isOpen ? 'open' : ''}`}>
           {navItems.map((item) => (
             <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`nav-link ${item.matchIds.includes(activeSection) ? 'active' : ''}`}
+              key={item.path}
+              href={item.path}
+              className={`nav-link ${activeSection === item.section ? 'active' : ''}`}
               onClick={handleNavClick}
             >
               {item.name}
