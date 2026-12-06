@@ -11,6 +11,7 @@ import GridBackground from './components/GridBackground';
 import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -73,6 +74,7 @@ function App() {
       {renderContent()}
       {/* Show Contact section as footer on all pages except Contact page itself */}
       {activeSection !== 'contact' && <Contact />}
+      <Analytics />
     </div>
   );
 }
