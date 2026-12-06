@@ -27,18 +27,16 @@ const BRANDS: { name: string; domain: string }[] = [
   { name: 'AISA', domain: 'aisa.one' },
 ];
 
-const BRANDS_TEXT = BRANDS.map((b) => b.name).join(', ');
-
 const Creator = () => {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
-  const copyBrands = async () => {
+  const copyText = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(BRANDS_TEXT);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      await navigator.clipboard.writeText(text);
+      setCopied(text);
+      setTimeout(() => setCopied((c) => (c === text ? null : c)), 1500);
     } catch {
-      // clipboard unavailable; the text box below is selectable
+      // clipboard unavailable
     }
   };
 
@@ -76,12 +74,11 @@ const Creator = () => {
       <div className="section-header creator-brands-header">
         <h2>Brands I worked with</h2>
       </div>
-      <div className="creator-brands-layout">
-      <ul className="creator-brands">
+      <ul className="creator-brand-rows">
         {BRANDS.map((brand) => (
-          <li key={brand.domain}>
+          <li key={brand.domain} className="creator-brand-row">
             <a
-              className="creator-brand"
+              className="creator-brand-name"
               href={`https://${brand.domain}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -96,17 +93,18 @@ const Creator = () => {
               </span>
               {brand.name}
             </a>
+            <span className="creator-url">{brand.domain}</span>
+            <button
+              type="button"
+              className="creator-copy-btn"
+              onClick={() => copyText(brand.domain)}
+            >
+              {copied === brand.domain ? <Check size={16} /> : <Copy size={16} />}
+              {copied === brand.domain ? 'Copied' : 'Copy'}
+            </button>
           </li>
         ))}
       </ul>
-        <div className="creator-brands-copy">
-          <textarea className="creator-brands-text" readOnly rows={3} value={BRANDS_TEXT} onFocus={(e) => e.currentTarget.select()} />
-          <button type="button" className="creator-copy-btn" onClick={copyBrands}>
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            {copied ? 'Copied' : 'Copy'}
-          </button>
-        </div>
-      </div>
     </div>
   </section>
   );
