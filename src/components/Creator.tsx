@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { ExternalLink, CircleCheck, CircleX, CircleAlert, Copy, Check } from 'lucide-react';
+import { BRANDS } from '../data/creatorBrands';
+import AutofillTool from './AutofillTool';
 import './Creator.css';
 
 const CREATOR_LINKS: { name: string; url: string; status: 'good' | 'warn' | 'bad'; note?: string }[] = [
@@ -12,20 +14,15 @@ const CREATOR_LINKS: { name: string; url: string; status: 'good' | 'warn' | 'bad
   { name: 'River (Hackmamba)', url: 'https://river.hackmamba.io/', status: 'good' },
   { name: 'Transformer', url: 'https://transformer.gg/', status: 'good' },
   { name: 'PaidPost', url: 'https://paidpost.net/for-creators', status: 'good' },
+  { name: 'Airaa', url: 'https://app.airaa.xyz/', status: 'good' },
+  { name: 'Slotted', url: 'https://creators.slotted.si/', status: 'good' },
   { name: 'Passionfroot', url: 'https://workspace.passionfroot.me/', status: 'warn' },
   { name: 'Tutti', url: 'https://tutti.so/', status: 'warn' },
+  { name: 'Bandwagon', url: 'https://bandwagon.works/', status: 'warn' },
+  { name: 'MadeForCollab', url: 'https://www.madeforcollab.com/creators', status: 'warn' },
   { name: 'Celebex', url: 'https://celebex.notpeople.ai/', status: 'warn' },
 ];
 
-const BRANDS: { name: string; domain: string }[] = [
-  { name: 'Thita', domain: 'thita.ai' },
-  { name: 'Videngineer', domain: 'videngineer.com' },
-  { name: 'Fetchsandbox', domain: 'fetchsandbox.com' },
-  { name: 'tinyhumans', domain: 'tinyhumans.ai' },
-  { name: 'Xpoz', domain: 'xpoz.ai' },
-  { name: 'sarvam', domain: 'sarvam.ai' },
-  { name: 'AISA', domain: 'aisa.one' },
-];
 
 const Creator = () => {
   const [copied, setCopied] = useState<string | null>(null);
@@ -71,12 +68,15 @@ const Creator = () => {
         ))}
       </ul>
 
+      <AutofillTool />
+
       <div className="section-header creator-brands-header">
         <h2>Brands I worked with</h2>
       </div>
       <ul className="creator-brand-rows">
         {BRANDS.map((brand) => (
-          <li key={brand.domain} className="creator-brand-row">
+          <li key={brand.domain} className="creator-brand-item">
+            <div className="creator-brand-row">
             <a
               className="creator-brand-name"
               href={`https://${brand.domain}`}
@@ -102,6 +102,27 @@ const Creator = () => {
               {copied === brand.domain ? <Check size={16} /> : <Copy size={16} />}
               {copied === brand.domain ? 'Copied' : 'Copy'}
             </button>
+            </div>
+            {brand.posts.length > 0 && (
+              <ul className="creator-posts">
+                {brand.posts.map((post, i) => (
+                  <li key={post.url}>
+                    <a href={post.url} target="_blank" rel="noopener noreferrer">
+                      {post.label ?? `Post ${i + 1}`}
+                      <ExternalLink size={13} />
+                    </a>
+                    <button
+                      type="button"
+                      className="creator-post-copy"
+                      onClick={() => copyText(post.url)}
+                      aria-label="Copy post link"
+                    >
+                      {copied === post.url ? <Check size={13} /> : <Copy size={13} />}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </li>
         ))}
       </ul>
