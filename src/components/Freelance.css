@@ -1,52 +1,48 @@
-.freelance-grid {
+.freelance-list {
+  display: flex;
+  flex-direction: column;
   gap: 1.25rem;
 }
 
 .freelance-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.5rem 2rem;
 }
 
-.freelance-card-top {
-  display: flex;
-  justify-content: space-between;
+.freelance-card.is-open {
+  border-color: var(--ink);
+}
+
+.freelance-main {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2rem;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
 }
 
 .freelance-type-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
   padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
+  border-radius: var(--radius-sm);
   background: var(--accent-soft);
-  color: var(--accent-text);
   border: 1px solid var(--accent-border);
-}
-
-.freelance-location-tag {
+  color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .freelance-name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
+  font-size: 1.375rem;
   margin-bottom: 0.5rem;
 }
 
-.freelance-description {
-  font-size: 0.925rem;
-  color: var(--text-secondary);
-  line-height: 1.62;
+.freelance-tagline {
+  font-size: 0.9375rem;
+  line-height: 1.55;
   margin-bottom: 1rem;
 }
 
@@ -54,30 +50,143 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
 }
 
-.freelance-achievements {
+/* How the system works, as a short flow */
+.flow {
   list-style: none;
-  margin-top: auto;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.flow-step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.flow-step::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 1.25rem;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.flow-step.is-last {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-page);
+}
+
+.flow-step.is-last::after {
+  display: none;
+}
+
+.freelance-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
   padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.freelance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.freelance-toggle:hover {
+  color: var(--accent-text);
+}
+
+.freelance-details {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--border-color);
+}
+
+.freelance-details > p {
+  font-size: 0.875rem;
+}
+
+.freelance-details ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
-.freelance-achievement-item {
+.freelance-details li {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--text-secondary);
-  line-height: 1.45;
 }
 
 .freelance-check {
-  color: var(--accent-text);
   flex-shrink: 0;
   margin-top: 0.25rem;
+  color: var(--sage);
+}
+
+@media (max-width: 860px) {
+  .freelance-card {
+    padding: 1.5rem;
+  }
+
+  .freelance-main,
+  .freelance-details {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .flow {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .flow-step {
+    min-height: 3rem;
+  }
+
+  .flow-step::after {
+    top: 100%;
+    left: 1.5rem;
+    width: 1px;
+    height: 1.25rem;
+  }
 }
