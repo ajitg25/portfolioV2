@@ -27,8 +27,14 @@ const Freelance = () => {
   const projects: FreelanceProject[] = [
     {
       name: 'SightShark User Registration System',
-      tagline: 'Signs up an agency and sets up its own cloud stack automatically.',
-      flow: ['Agency signs up', 'OAuth and JWT', 'Terraform provisions', 'Own VPC, database and Cloud Run'],
+      tagline: 'Signs up an agency and spins up its own web app, on its own cloud stack, automatically.',
+      flow: [
+        'Agency signs up',
+        'OAuth and JWT',
+        'Terraform builds its cloud stack',
+        'Cloud Build deploys the app',
+        'Its own web app is live',
+      ],
       type: 'Cloud Infrastructure & Multi-Tenant SaaS',
       icon: <CloudCog size={13} />,
       description:
