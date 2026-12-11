@@ -55,7 +55,7 @@ const Hero = () => {
               className="hero-illustration"
             />
             <div className="plate-bar plate-bar-bottom">
-              <span>Stack: Python · AWS · PySpark · K8s</span>
+              <span>Stack: Python · TypeScript · AWS · PySpark · K8s</span>
               <span>Elev: 2+ yrs</span>
             </div>
           </figure>

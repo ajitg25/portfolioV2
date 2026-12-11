@@ -174,7 +174,11 @@ const Building = () => {
     const project = rowProjects.find((p) => offset(p) === openIndex);
     if (!project) return null;
     return (
-      <div className="project-panel" aria-live="polite">
+      <div
+        className="project-panel"
+        style={{ '--i': offset(project) } as React.CSSProperties}
+        aria-live="polite"
+      >
         <div className="project-panel-intro">
           <h4>{project.name}</h4>
           <p>{project.description}</p>
@@ -203,6 +207,7 @@ const Building = () => {
     return (
       <article
         key={project.name}
+        style={{ '--i': i } as React.CSSProperties}
         className={`project-card bento-card${isFeatured ? ' is-featured' : ''}${isOpen ? ' is-open' : ''}`}
       >
         <div className="project-top">

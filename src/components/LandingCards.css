@@ -73,3 +73,18 @@
   font-weight: 500;
   margin: 0;
 }
+
+@media (max-width: 640px) {
+  .landing-bento {
+    padding-top: 3rem;
+  }
+
+  .bento-nav-card {
+    min-height: 0;
+    padding: 1rem 1.25rem;
+  }
+
+  .bento-nav-top {
+    margin-bottom: 0.75rem;
+  }
+}

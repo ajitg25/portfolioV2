@@ -80,13 +80,13 @@ const Hobbies = () => {
   return (
     <section id="hobbies" className="hobbies section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Beyond Code</span>
-          <h2>Hobbies & Interests</h2>
+        <header className="page-header">
+          <span className="section-eyebrow">Beyond code</span>
+          <h1 className="page-title">Hobbies &amp; interests</h1>
           <p className="section-description">
             Beyond the code, here's how I recharge and stay creative.
           </p>
-        </div>
+        </header>
 
         {/* Featured Sketching Horizontal Carousel Card */}
         <div className="sketching-feature-card bento-card">
@@ -147,7 +147,7 @@ const Hobbies = () => {
           </div>
         </div>
 
-        <div className="hobbies-grid grid grid-3">
+        <div className="hobbies-grid">
           {hobbies.map((hobby, idx) => (
             <div key={idx} className="hobby-card bento-card">
               <div className="hobby-header">

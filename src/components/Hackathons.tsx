@@ -1,4 +1,5 @@
-import { Github, ExternalLink, Play, Trophy, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { Github, ExternalLink, Play, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
 import './Hackathons.css';
 import TeammatesCameraRoll from './teammates';
 
@@ -11,6 +12,10 @@ interface HackathonProject {
   name: string;
   event: string;
   position: string;
+  tier: 'podium' | 'notable';
+  /** Podium finishes only: 1st, 2nd. */
+  rank?: string;
+  tagline: string;
   description: string;
   technologies: string[];
   achievements: string[];
@@ -19,10 +24,42 @@ interface HackathonProject {
   demoLinks?: DemoLink[];
 }
 
+interface OtherEntry {
+  name: string;
+  note: string;
+  githubLink: string;
+}
+
+const REPO = 'https://github.com/ajitg25/all_hackathons_college_life';
+
+const OTHERS: OtherEntry[] = [
+  {
+    name: 'Smart India Hackathon, AYUSH Ministry',
+    note: 'Selected at college level. Built a hospital locator for AYUSH medicine.',
+    githubLink: REPO + '/tree/main/SIH',
+  },
+  {
+    name: 'BuilderCamp, Intel oneAPI',
+    note: 'Customer segmentation with up to 9.66x faster clustering using Intel optimizations.',
+    githubLink: REPO + '/tree/main/BuilderCamp/customer-segmentation',
+  },
+  {
+    name: 'And more',
+    note: 'Hack4Soc, IC Hack, Second-Byte-Success, Silicon Rush, Hackverse and Sentinel Hackathon.',
+    githubLink: REPO,
+  },
+];
+
+/** Removes the trailing emoji from labels like "First Prize 🏆". */
+const plainResult = (label: string) => label.replace(/\s*\p{Extended_Pictographic}\uFE0F?/gu, '').trim();
+
 const Hackathons = () => {
   const hackathons: HackathonProject[] = [
     {
       name: 'SmartLens',
+      tier: 'podium',
+      rank: '1st',
+      tagline: 'Smart glasses that describe the world aloud for visually impaired users.',
       event: 'GirlGeekHack - First Hackathon',
       position: 'First Prize 🏆',
       description:
@@ -38,6 +75,8 @@ const Hackathons = () => {
     },
     {
       name: 'KnowMyRecord',
+      tier: 'notable',
+      tagline: 'Tamper-proof medical records on a blockchain, filled in from scanned reports.',
       event: 'Blockchain Healthcare Hackathon',
       position: 'First Internship Offer 🎯',
       description:
@@ -60,6 +99,9 @@ const Hackathons = () => {
     },
     {
       name: 'Thera-Buddy',
+      tier: 'podium',
+      rank: '2nd',
+      tagline: 'A Chrome extension that spots signs of depression while you type and offers support.',
       event: 'Mental Health Hackathon',
       position: 'Second Prize 🥈',
       description:
@@ -82,6 +124,8 @@ const Hackathons = () => {
     },
     {
       name: 'PharmaBot',
+      tier: 'notable',
+      tagline: 'An autonomous delivery robot that finds roads and routes packages.',
       event: 'e-Yantra Robotics Competition - IIT Bombay',
       position: 'Top 25 Nationally 🏅',
       description:
@@ -110,6 +154,8 @@ const Hackathons = () => {
     },
     {
       name: 'YouTube Learning Gamification',
+      tier: 'notable',
+      tagline: "Quiz questions generated from a video's transcript when it ends.",
       event: 'Warpspeed Hackathon - Lightspeed Ventures',
       position: 'EdTech Innovation 🎓',
       description:
@@ -131,6 +177,9 @@ const Hackathons = () => {
     },
     {
       name: 'Multi-Feature Computer Vision System',
+      tier: 'podium',
+      rank: '2nd',
+      tagline: 'One computer vision system for potholes, book reading and object detection.',
       event: 'iNeuron Hackathon',
       position: 'Second Prize 🥈',
       description:
@@ -154,6 +203,8 @@ const Hackathons = () => {
     },
     {
       name: 'Commission-Free Ride Tracking',
+      tier: 'notable',
+      tagline: 'Ride fares worked out from distance and time, with no commission.',
       event: 'REVA-Hack',
       position: 'Sponsor Track Prize 🏅',
       description:
@@ -169,6 +220,8 @@ const Hackathons = () => {
     },
     {
       name: 'Malicious Link Detector',
+      tier: 'notable',
+      tagline: 'A Chrome extension that checks links with an ML model before you open them.',
       event: 'SecureHack - Cybersecurity Hackathon',
       position: 'Security Innovation 🔒',
       description:
@@ -189,155 +242,181 @@ const Hackathons = () => {
       link: '#',
       githubLink: 'https://github.com/ajitg25/all_hackathons_college_life/tree/main/securehack',
     },
-    {
-      name: 'Customer Segmentation for Online Retail',
-      event: 'BuilderCamp - Intel oneAPI',
-      position: 'Learning Experience 📚',
-      description:
-        'Collaborated with a senior engineer on an advanced ML project implementing customer segmentation using KMeans and DBSCAN clustering algorithms. Leveraged Intel® oneAPI AI toolkit optimizations to achieve up to 9.66x performance improvement. The solution analyzes customer behavior patterns to enable personalized marketing campaigns and targeted customer experiences.',
-      technologies: [
-        'Python',
-        'Scikit-Learn',
-        'Intel oneAPI',
-        'KMeans',
-        'DBSCAN',
-        'ML Clustering',
-      ],
-      achievements: [
-        'Learned from senior engineer - valuable mentorship experience',
-        'Implemented hyperparameter cluster analysis with Intel optimizations',
-        'Achieved 3.65x speedup with KMeans and 9.66x with DBSCAN using Intel® Scikit-Learn Extension',
-      ],
-      link: '#',
-      githubLink:
-        'https://github.com/ajitg25/all_hackathons_college_life/tree/main/BuilderCamp/customer-segmentation',
-    },
-    {
-      name: 'AYUSH Hospital Locator',
-      event: 'Smart India Hackathon - AYUSH Ministry',
-      position: 'College Level Selection 🎓',
-      description:
-        "Selected at college level for Smart India Hackathon, India's biggest hackathon initiative. Worked on a problem statement from the AYUSH Ministry to develop a web platform for locating nearest AYUSH (Ayurveda, Yoga, Unani, Siddha, Homeopathy) hospitals. The solution aimed to improve accessibility to traditional medicine healthcare facilities across India.",
-      technologies: ['Web Development', 'Maps Integration', 'Geolocation', 'Healthcare'],
-      achievements: [
-        'Selected from college for national-level SIH competition',
-        'Worked on AYUSH Ministry problem statement',
-        'Built hospital locator with geolocation features',
-      ],
-      link: '#',
-      githubLink: 'https://github.com/ajitg25/all_hackathons_college_life/tree/main/SIH',
-    },
-    {
-      name: 'Additional Hackathon Participations',
-      event: 'Multiple Hackathons',
-      position: 'Active Participant 🎯',
-      description:
-        'Actively participated in numerous other hackathons throughout college, gaining diverse experience in problem-solving, teamwork, and rapid prototyping. Each hackathon provided unique learning opportunities and exposure to different technologies and domains.',
-      technologies: ['Full Stack', 'Problem Solving', 'Team Collaboration', 'Rapid Prototyping'],
-      achievements: [
-        'Hack4Soc - Social impact hackathon',
-        'IC Hack - Innovation challenge',
-        'Second-Byte-Success - Tech competition',
-        'Silicon Rush - Silicon Valley themed hackathon',
-        'Hackverse - Multi-domain hackathon',
-        'Sentinel Hackathon',
-        'And many more...',
-      ],
-      link: '#',
-      githubLink: 'https://github.com/ajitg25/all_hackathons_college_life',
-    },
   ];
+
+  const [openName, setOpenName] = useState<string | null>(null);
+  const toggle = (name: string) => setOpenName((prev) => (prev === name ? null : name));
+
+  const podium = hackathons.filter((h) => h.tier === 'podium');
+  const notable = hackathons.filter((h) => h.tier === 'notable');
+
+  const renderLinks = (project: HackathonProject) => (
+    <div className="hack-links">
+      {project.githubLink && (
+        <a
+          href={project.githubLink}
+          className="hack-link"
+          aria-label={`View ${project.name} on GitHub`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Github size={16} />
+        </a>
+      )}
+      {project.demoLinks?.map((demo) => (
+        <a
+          key={demo.url}
+          href={demo.url}
+          className="hack-demo"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Play size={12} />
+          <span>{demo.label}</span>
+        </a>
+      ))}
+      {!project.demoLinks && project.link && project.link !== '#' && (
+        <a
+          href={project.link}
+          className="hack-link"
+          aria-label={`Open ${project.name}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ExternalLink size={16} />
+        </a>
+      )}
+    </div>
+  );
+
+  const renderCard = (project: HackathonProject, isPodium: boolean) => {
+    const isOpen = openName === project.name;
+    const isFirst = project.rank === '1st';
+    return (
+      <article
+        key={project.name}
+        style={{ '--i': hackathons.indexOf(project) } as React.CSSProperties}
+        className={`hack-card bento-card${isPodium ? ' is-podium' : ''}${isFirst ? ' is-first' : ''}${
+          isOpen ? ' is-open' : ''
+        }`}
+      >
+        <div className="hack-top">
+          {isPodium ? (
+            <span className="hack-rank">{project.rank}</span>
+          ) : (
+            <span className="hack-result">{plainResult(project.position)}</span>
+          )}
+          {renderLinks(project)}
+        </div>
+
+        <h3 className="hack-name">{project.name}</h3>
+        <div className="hack-event">
+          {isPodium ? `${plainResult(project.position)} · ${project.event}` : project.event}
+        </div>
+        <p className="hack-tagline">{project.tagline}</p>
+
+        <button
+          type="button"
+          className="hack-toggle"
+          onClick={() => toggle(project.name)}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          <span>{isOpen ? 'Hide details' : 'Details'}</span>
+        </button>
+      </article>
+    );
+  };
+
+  const renderPanel = (row: HackathonProject[]) => {
+    const project = row.find((p) => p.name === openName);
+    if (!project) return null;
+    return (
+      <div
+        className="hack-panel"
+        style={{ '--i': hackathons.indexOf(project) } as React.CSSProperties}
+        aria-live="polite"
+      >
+        <div>
+          <p>{project.description}</p>
+          <div className="hack-tags">
+            {project.technologies.map((tech) => (
+              <span key={tech} className="badge">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+        <ul>
+          {project.achievements.map((item) => (
+            <li key={item}>
+              <CheckCircle2 size={14} className="hack-check" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
 
   return (
     <section id="hackathons" className="hackathons section">
       <div className="container">
-        <div className="section-header">
+        <header className="page-header">
           <span className="section-eyebrow">Hackathons</span>
-          <h2>Hackathons Projects</h2>
+          <h1 className="page-title">Hackathons &amp; competitions</h1>
           <p className="section-description">
-            Innovative solutions and competitive achievements
+            Built in a weekend, judged on the spot. Here is how it went.
           </p>
+        </header>
+
+        <div className="hack-group">
+          <h2 className="hack-group-title">Podium</h2>
+          <div className="hack-row hack-row-podium">
+            {podium.map((project) => renderCard(project, true))}
+            {renderPanel(podium)}
+          </div>
         </div>
 
-        <div className="hackathons-grid grid grid-2">
-          {hackathons.map((project, index) => (
-            <div key={index} className="hackathon-card bento-card">
-              <div className="hackathon-card-top">
-                <span className="project-badge">
-                  <Trophy size={13} />
-                  <span>{project.position}</span>
-                </span>
+        <div className="hack-group">
+          <h2 className="hack-group-title">Other highlights</h2>
+          <div className="hack-rows">
+            {[notable.slice(0, 2), notable.slice(2)].map((row) => (
+              <div
+                key={row[0].name}
+                className="hack-row hack-row-notable"
+                style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
+              >
+                {row.map((project) => renderCard(project, false))}
+                {renderPanel(row)}
+              </div>
+            ))}
+          </div>
+        </div>
 
-                <div className="project-links">
-                  {project.githubLink && (
-                    <a
-                      href={project.githubLink}
-                      className="project-link"
-                      aria-label={`View ${project.name} on GitHub`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github size={16} />
-                    </a>
-                  )}
-
-                  {project.demoLinks ? (
-                    <div className="demo-links-inline">
-                      {project.demoLinks.map((demo, idx) => (
-                        <a
-                          key={idx}
-                          href={demo.url}
-                          className="demo-pill-link"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Play size={12} />
-                          <span>{demo.label}</span>
-                        </a>
-                      ))}
-                    </div>
-                  ) : (
-                    project.link &&
-                    project.link !== '#' && (
-                      <a
-                        href={project.link}
-                        className="project-link"
-                        aria-label={`View ${project.name}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink size={16} />
-                      </a>
-                    )
-                  )}
+        <div className="hack-group">
+          <h2 className="hack-group-title">Took part in</h2>
+          <ul className="hack-others">
+            {OTHERS.map((entry) => (
+              <li key={entry.name}>
+                <div>
+                  <strong>{entry.name}</strong>
+                  <span>{entry.note}</span>
                 </div>
-              </div>
-
-              <h3 className="hackathon-name">{project.name}</h3>
-              <div className="hackathon-event">{project.event}</div>
-              <p className="hackathon-description">{project.description}</p>
-
-              <div className="project-technologies">
-                {project.technologies.map((tech, idx) => (
-                  <span key={idx} className="badge">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <ul className="project-achievements">
-                {project.achievements.map((achievement, idx) => (
-                  <li key={idx} className="achievement-item">
-                    <CheckCircle2 size={14} className="achievement-check" />
-                    <span>{achievement}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                <a
+                  href={entry.githubLink}
+                  className="hack-link"
+                  aria-label={`${entry.name} on GitHub`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Github size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-
       <TeammatesCameraRoll />
     </section>
   );

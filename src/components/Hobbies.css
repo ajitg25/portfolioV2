@@ -20,9 +20,10 @@
 
 .sketching-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .carousel-arrow-btn {
@@ -96,7 +97,18 @@
 }
 
 .hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+/* Two wider cards (the ones with links), then three across */
+.hobbies-grid .hobby-card {
+  grid-column: span 2;
+}
+
+.hobbies-grid .hobby-card:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .hobby-card {
@@ -126,8 +138,8 @@
 }
 
 .hobby-name {
-  font-size: 1.075rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  font-weight: 600;
   color: var(--text-primary);
 }
 
@@ -136,7 +148,10 @@
   color: var(--text-secondary);
   line-height: 1.58;
   margin-bottom: 1.25rem;
-  flex: 1;
+}
+
+.hobby-card .hobby-action-btn {
+  margin-top: auto;
 }
 
 .hobby-action-btn {
@@ -164,7 +179,22 @@
   color: var(--accent-text);
 }
 
+@media (max-width: 860px) {
+  .hobbies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hobbies-grid .hobby-card,
+  .hobbies-grid .hobby-card:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 600px) {
+  .sketching-feature-card {
+    padding: 1.25rem;
+  }
+
   .sketch-slide {
     flex: 0 0 175px;
     height: 190px;

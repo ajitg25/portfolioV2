@@ -311,6 +311,10 @@ a {
 
 /* Responsive */
 @media (max-width: 768px) {
+  .page-header {
+    margin-bottom: 2rem;
+  }
+
   .section {
     padding: 5rem 0 1rem;
   }
