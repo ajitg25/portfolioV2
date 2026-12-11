@@ -12,6 +12,7 @@ import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
 import Footer from './components/Footer';
+import TopoBackground from './components/TopoBackground';
 import ContactCta from './components/ContactCta';
 import {
   SITE_URL,
@@ -175,6 +176,7 @@ function App({ initialPath }: AppProps) {
 
   return (
     <div className="app" onClick={handleAppClick}>
+      <TopoBackground />
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
       {activeSection !== 'contact' && <ContactCta />}

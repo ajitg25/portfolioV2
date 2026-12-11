@@ -1,5 +1,4 @@
 import { ArrowRight, Mail } from 'lucide-react';
-import TopoBackground from './TopoBackground';
 import './Hero.css';
 
 const stats = [
@@ -11,7 +10,6 @@ const stats = [
 const Hero = () => {
   return (
     <section id="home" className="hero section">
-      <TopoBackground />
       <div className="container hero-inner">
         <div className="hero-grid">
           <div className="hero-content">
