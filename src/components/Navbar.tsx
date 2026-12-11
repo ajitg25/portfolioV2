@@ -22,7 +22,6 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
     { name: 'Home', path: '/', section: 'home' },
     { name: 'Experience', path: '/experience', section: 'experience' },
     { name: 'Freelance', path: '/freelance', section: 'freelance' },
-    { name: 'Skills', path: '/skills', section: 'skills' },
     { name: 'Building', path: '/building', section: 'building' },
     { name: 'Hackathons', path: '/hackathons', section: 'hackathons' },
     { name: 'Hobbies', path: '/hobbies', section: 'hobbies' },

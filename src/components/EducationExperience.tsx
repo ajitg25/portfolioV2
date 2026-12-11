@@ -1,15 +1,24 @@
 import { useState } from 'react';
-import {
-  GraduationCap,
-  Briefcase,
-  Layers,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  MapPin,
-  ArrowRight,
-} from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import Skills from './Skills';
 import './EducationExperience.css';
+
+/** Wraps figures such as "10,000+ exercise videos weekly" or "500 concurrent jobs" in <strong>. */
+const NUMBER_PATTERN =
+  /(\d[\d,]*(?:\.\d+)?[+%]?(?:\s(?:exercise videos weekly|exercise videos|concurrent jobs))?)/g;
+
+const highlightNumbers = (text: string) =>
+  text.split(NUMBER_PATTERN).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="exp-num">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
+const roleTitle = (role: string) => role.split(',')[0];
 
 const EducationExperience = () => {
   const [showEarlierEducation, setShowEarlierEducation] = useState(false);
@@ -31,7 +40,7 @@ const EducationExperience = () => {
       period: '2020 - 2024',
       grade: 'CGPA: 9.2/10',
       highlights: [
-        'Relevant Coursework: Data Structures, Algorithms, Machine Learning',
+        'Completed 5 internships while studying',
         'Active participant in hackathons and technical competitions',
         'Built projects related to computer Vision and Machine Learning',
         'Core member of Robotics club and Pentagram-The Mathematical society',
@@ -49,24 +58,11 @@ const EducationExperience = () => {
     },
   ];
 
-  const keySkills = [
-    'Python',
-    'TypeScript',
-    'SQL',
-    'AWS',
-    'Kafka',
-    'PySpark',
-    'Airflow',
-    'FastAPI',
-    'ML',
-    'Terraform',
-  ];
-
   const internships = [
     {
       role: 'SDE-2, Hinge Health',
       company: 'Hinge Health',
-      location: 'Remote',
+      location: 'Bangalore',
       period: 'Jul 2024 - Ongoing',
       type: 'Full-time',
       description:
@@ -97,7 +93,7 @@ const EducationExperience = () => {
     {
       role: 'SDE Intern, Hinge Health',
       company: 'Hinge Health',
-      location: 'Remote',
+      location: 'Bangalore',
       period: 'Aug 2023 - June 2024',
       type: 'Internship',
       description:
@@ -125,7 +121,7 @@ const EducationExperience = () => {
     },
     {
       role: 'R&D Intern, SAMSUNG',
-      company: 'SAMSUNG',
+      company: 'Samsung',
       location: 'Bangalore',
       period: 'Dec 2022 - Jun 2023',
       type: 'Internship',
@@ -229,175 +225,99 @@ const EducationExperience = () => {
   return (
     <section id="internships" className="edu-exp section">
       <div className="container">
-        <div className="section-header">
+        <header className="page-header">
           <span className="section-eyebrow">Background</span>
-          <h2>Education & Experience</h2>
+          <h1 className="page-title">Experience &amp; Stack</h1>
           <p className="section-description">
-            My academic background and professional journey.
+            Where I've worked, what I build with, and where I studied.
           </p>
-        </div>
+          <nav className="jump-bar" aria-label="Jump to a section">
+            <a href="#work">Experience</a>
+            <span aria-hidden="true">·</span>
+            <a href="#stack">Technical skills</a>
+            <span aria-hidden="true">·</span>
+            <a href="#academics">Education</a>
+          </nav>
+        </header>
 
-        <div className="edu-exp-grid">
-          {/* Left Column: Education + Key Skills */}
-          <div className="edu-exp-col">
-            <div className="col-heading">
-              <GraduationCap size={18} className="col-heading-icon" />
-              <h3>Education</h3>
-            </div>
-
-            <div className="edu-stack">
-              {visibleEducation.map((edu, index) => (
-                <div key={index} className="edu-card bento-card">
-                  <div className="edu-card-top">
-                    <div className="edu-title-block">
-                      <h4 className="edu-degree">{edu.degree}</h4>
-                      <div className="edu-school">
-                        <span>{edu.institution}</span>
-                        <span className="meta-dot">•</span>
-                        <span className="edu-loc">
-                          <MapPin size={12} />
-                          {edu.location}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="edu-meta-right">
-                      <span className="period-pill">{edu.period}</span>
-                      <span className="edu-grade">{edu.grade}</span>
-                    </div>
-                  </div>
-
-                  <ul className="edu-highlights">
-                    {edu.highlights.map((highlight, idx) => (
-                      <li key={idx} className="edu-highlight-item">
-                        <Check size={14} className="edu-check" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="toggle-more-btn"
-              onClick={() => setShowEarlierEducation((prev) => !prev)}
-            >
-              {showEarlierEducation ? (
-                <>
-                  <ChevronUp size={15} />
-                  <span>Hide earlier education</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={15} />
-                  <span>Show earlier education (Class XII)</span>
-                </>
-              )}
-            </button>
-
-            <div className="key-skills-block">
-              <div className="key-skills-header">
-                <div className="col-heading">
-                  <Layers size={18} className="col-heading-icon" />
-                  <h3>Key Skills</h3>
-                </div>
-                <a href="/skills" className="view-all-inline">
-                  <span>All skills</span>
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-
-              <div className="key-skills-pills">
-                {keySkills.map((skill) => (
-                  <span key={skill} className="key-skill-pill">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+        <div id="work" className="exp-section">
+          <div className="section-header">
+            <span className="section-eyebrow">Experience</span>
+            <h2>Work experience</h2>
           </div>
 
-          {/* Right Column: Experience Timeline */}
-          <div className="edu-exp-col exp-col-bordered">
-            <div className="col-heading">
-              <Briefcase size={18} className="col-heading-icon" />
-              <h3>Experience</h3>
-            </div>
-
-            <div className="exp-timeline">
-              {visibleInternships.map((item, index) => {
-                const isExpanded = Boolean(expandedRoles[index]);
-                return (
-                  <div key={index} className="exp-timeline-item">
-                    <div className="exp-marker" aria-hidden="true">
-                      <span className="exp-dot"></span>
-                      {index < visibleInternships.length - 1 && <span className="exp-line"></span>}
-                    </div>
-
-                    <div className="exp-content">
-                      <div className="exp-row-head">
-                        <div>
-                          <h4 className="exp-role">{item.role}</h4>
-                          <div className="exp-subrow">
-                            <span>{item.company}</span>
-                            <span className="meta-dot">•</span>
-                            <span>{item.type}</span>
-                            <span className="meta-dot">•</span>
-                            <span>{item.location}</span>
-                          </div>
-                        </div>
-                        <span className="exp-period">{item.period}</span>
-                      </div>
-
-                      <p className="exp-summary">{item.description}</p>
-
-                      <button
-                        type="button"
-                        className="exp-details-toggle"
-                        onClick={() => toggleRoleDetails(index)}
-                        aria-expanded={isExpanded}
-                      >
-                        {isExpanded ? (
-                          <>
-                            <ChevronUp size={14} />
-                            <span>Hide details</span>
-                          </>
-                        ) : (
-                          <>
-                            <ChevronDown size={14} />
-                            <span>Key points & stack</span>
-                          </>
-                        )}
-                      </button>
-
-                      {isExpanded && (
-                        <div className="exp-details-panel">
-                          <ul className="exp-bullets">
-                            {item.responsibilities.map((resp, rIdx) => (
-                              <li key={rIdx} className="exp-bullet-item">
-                                <Check size={13} className="edu-check" />
-                                <span>{resp}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          <div className="exp-tech-tags">
-                            {item.technologies.map((tech, tIdx) => (
-                              <span key={tIdx} className="badge">
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+          <ol className="exp-timeline">
+            {visibleInternships.map((item, index) => {
+              const isExpanded = Boolean(expandedRoles[index]);
+              const isCurrent = index === 0;
+              const isLast = index === visibleInternships.length - 1;
+              return (
+                <li key={item.period} className={`exp-item${isCurrent ? ' is-current' : ''}`}>
+                  <div className="exp-meta">
+                    <span className="exp-period">{item.period.replace('-', '–')}</span>
+                    <span className="exp-where">
+                      {item.location} · {item.type}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
 
+                  <div className="exp-rail" aria-hidden="true">
+                    <span className="exp-dot"></span>
+                    {!isLast && <span className="exp-line"></span>}
+                  </div>
+
+                  <article className="exp-card bento-card">
+                    <h3 className="exp-role">
+                      {roleTitle(item.role)} <span className="exp-company">@ {item.company}</span>
+                    </h3>
+
+                    <p className="exp-summary">{highlightNumbers(item.description)}</p>
+
+                    <button
+                      type="button"
+                      className="exp-details-toggle"
+                      onClick={() => toggleRoleDetails(index)}
+                      aria-expanded={isExpanded}
+                    >
+                      {isExpanded ? (
+                        <>
+                          <ChevronUp size={14} />
+                          <span>Hide details</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown size={14} />
+                          <span>Key points &amp; stack</span>
+                        </>
+                      )}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="exp-details-panel">
+                        <ul className="exp-bullets">
+                          {item.responsibilities.map((resp, rIdx) => (
+                            <li key={rIdx} className="exp-bullet-item">
+                              <Check size={13} className="edu-check" />
+                              <span>{resp}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="exp-tech-tags">
+                          {item.technologies.map((tech, tIdx) => (
+                            <span key={tIdx} className="badge">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="toggle-row">
             <button
               type="button"
               className="toggle-more-btn"
@@ -412,6 +332,70 @@ const EducationExperience = () => {
                 <>
                   <ChevronDown size={15} />
                   <span>Show all {internships.length} roles (IISc, G-KnowMe, Dassault)</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div id="stack" className="exp-section">
+          <Skills embedded />
+        </div>
+
+        <div id="academics" className="exp-section">
+          <div className="section-header">
+            <span className="section-eyebrow">Academic basecamp</span>
+            <h2>Education</h2>
+          </div>
+
+          <div className="edu-stack">
+            {visibleEducation.map((edu) => (
+              <article key={edu.degree} className="edu-card bento-card">
+                <div className="edu-card-top">
+                  <div className="edu-title-block">
+                    <h3 className="edu-degree">{edu.degree}</h3>
+                    <div className="edu-school">
+                      <span>{edu.institution}</span>
+                      <span className="edu-loc">
+                        <MapPin size={12} />
+                        {edu.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="edu-meta-right">
+                    <span className="period-pill">{edu.period.replace('-', '–')}</span>
+                    <span className="edu-grade">{edu.grade}</span>
+                  </div>
+                </div>
+
+                <ul className="edu-highlights">
+                  {edu.highlights.map((highlight) => (
+                    <li key={highlight} className="edu-highlight-item">
+                      <Check size={14} className="edu-check" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="toggle-row">
+            <button
+              type="button"
+              className="toggle-more-btn"
+              onClick={() => setShowEarlierEducation((prev) => !prev)}
+            >
+              {showEarlierEducation ? (
+                <>
+                  <ChevronUp size={15} />
+                  <span>Hide earlier education</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown size={15} />
+                  <span>Show earlier education (Class XII)</span>
                 </>
               )}
             </button>

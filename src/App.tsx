@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 import Hero from './components/Hero';
 import EducationExperience from './components/EducationExperience';
-import Skills from './components/Skills';
 import Freelance from './components/Freelance';
 import Hackathons from './components/Hackathons';
 import Contact from './components/Contact';
@@ -151,8 +150,6 @@ function App({ initialPath }: AppProps) {
     switch (activeSection) {
       case 'experience':
         return <EducationExperience />;
-      case 'skills':
-        return <Skills />;
       case 'freelance':
         return <Freelance />;
       case 'hackathons':

@@ -9,6 +9,11 @@
       "permanent": true
     },
     {
+      "source": "/skills",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
       "source": "/internships",
       "destination": "/experience",
       "permanent": true

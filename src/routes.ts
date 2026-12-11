@@ -5,7 +5,6 @@ export type SectionId =
   | 'home'
   | 'experience'
   | 'freelance'
-  | 'skills'
   | 'building'
   | 'hackathons'
   | 'hobbies'
@@ -36,9 +35,9 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     path: '/experience',
     canonicalPath: '/experience',
     section: 'experience',
-    title: 'Experience & Education | Ajit Gupta',
+    title: 'Experience, Education & Skills | Ajit Gupta',
     description:
-      'Work experience, internships, and academic background of Ajit Gupta, including engineering roles at Hinge Health, SASMOS, and BMS College of Engineering.',
+      'Work experience, education and technical skills of Ajit Gupta: engineering roles at Hinge Health, SASMOS and BMS College of Engineering, plus Python, TypeScript, FastAPI, NestJS, AWS, GCP, Terraform, Databricks, PySpark, Airflow, Kafka and Docker.',
     priority: '0.9',
     changefreq: 'monthly',
   },
@@ -50,16 +49,6 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     description:
       'Client work and production systems built by Ajit Gupta: multi-tenant GCP/Terraform SaaS, NestJS RBAC SQL migration tools, GitHub Actions CI/CD, and AI automation.',
     priority: '0.9',
-    changefreq: 'monthly',
-  },
-  {
-    path: '/skills',
-    canonicalPath: '/skills',
-    section: 'skills',
-    title: 'Technical Skills | Ajit Gupta',
-    description:
-      'Technical stack of Ajit Gupta across Python, TypeScript, FastAPI, NestJS, Next.js, AWS, GCP, Terraform, Databricks, PySpark, Airflow, Kafka, and Docker.',
-    priority: '0.8',
     changefreq: 'monthly',
   },
   {
@@ -107,6 +96,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
 const PATH_ALIASES: Record<string, string> = {
   '/education': '/experience',
   '/internships': '/experience',
+  '/skills': '/experience',
   '/home': '/',
 };
 
@@ -116,7 +106,7 @@ const HASH_TO_PATH: Record<string, string> = {
   internships: '/experience',
   experience: '/experience',
   freelance: '/freelance',
-  skills: '/skills',
+  skills: '/experience',
   building: '/building',
   hackathons: '/hackathons',
   hobbies: '/hobbies',

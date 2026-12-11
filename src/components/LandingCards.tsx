@@ -39,7 +39,7 @@ const LandingCards = () => {
       icon: <Cpu size={18} />,
       question: 'What can he actually do?',
       subtitle: 'The tools I reach for, and what I do with them',
-      path: '/skills',
+      path: '/experience',
     },
     {
       icon: <Mountain size={18} />,
