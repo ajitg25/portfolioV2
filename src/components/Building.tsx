@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import {
   EyeOff,
+  Building2,
   ClipboardCopy,
   BarChart3,
   Wind,
   Handshake,
   ExternalLink,
-  Github,
   Check,
+  ChevronDown,
+  ChevronUp,
   ArrowRight,
 } from 'lucide-react';
 import './Building.css';
@@ -17,6 +20,9 @@ interface BuildingProject {
   period: string;
   type: string;
   link?: string;
+  tagline: string;
+  /** Logo served from /public/logos; falls back to the icon. */
+  logo?: string;
   isCollaboration?: boolean;
   description: string;
   responsibilities: string[];
@@ -28,25 +34,55 @@ const Building = () => {
   const projects: BuildingProject[] = [
     {
       role: 'Creator & Developer',
-      name: 'Maskit',
+      name: 'Gitropolis',
+      logo: '/logos/gitropolis.png',
+      tagline: 'A 3D city where every GitHub developer gets a tower that grows with their commits.',
       period: '2026',
       type: 'Web Application',
-      link: 'https://www.maskit.space',
+      link: 'https://www.gitropolis.space',
       description:
-        'A privacy-first, browser-based image and video anonymization tool that automatically detects faces, tracks individuals across video frames, and protects identities using emoji masking, blur, pixelation, and solid covers. Every pixel stays on your device with no media uploads, no accounts, and no server-side processing.',
+        'An interactive 3D developer city where every GitHub developer gets a permanent plot and a tower whose height reflects their 2026 public commits. Anyone can fly through the skyline, look up a username, read City Chat and share a tower card, all without signing in.',
       responsibilities: [
-        'Built 100% on-device face detection and multi-person video tracking using MediaPipe Tasks Vision (WASM) with stable IDs across motion and occlusions',
-        'Implemented per-person masking styles (Emoji, smooth Blur, Pixelate, and Solid cover) with adjustable confidence thresholds and manual bounding-box corrections',
-        'Developed interactive image and video editors with zoom, seekable timelines, uncertain-tracking markers, and side-by-side compare toggles',
-        'Enabled local PNG/JPEG export with EXIF metadata stripped and browser-side MP4/WebM video export via WebCodecs and Mediabunny preserving original audio',
+        'Built a Three.js city engine with instanced roads, towers, vehicles and pedestrians, plus orbit, free-fly and autopilot skyline-tour camera modes',
+        'Generated one shared, procedural city that grows outward in rings while every developer keeps the same plot, with towers that grow in place as commits increase',
+        'Pulled verified public commit counts from the GitHub GraphQL API and kept them separate from estimated data, excluding private repositories',
+        'Added optional GitHub sign-in for City Chat and per-tower guestbooks using Supabase Auth and realtime, and dynamic share cards for X',
       ],
       technologies: [
         'Next.js',
         'React',
         'TypeScript',
+        'Three.js',
+        'Supabase',
+        'GitHub GraphQL API',
+        'Tailwind CSS',
+        'Vitest',
+      ],
+      icon: <Building2 size={18} />,
+    },
+    {
+      role: 'Creator & Developer',
+      name: 'Maskit',
+      logo: '/logos/maskit.png',
+      tagline: 'Hide faces in photos and video, all in your browser. Now with anonymous stranger chat.',
+      period: '2026',
+      type: 'Web Application',
+      link: 'https://www.maskit.space',
+      description:
+        'A privacy-first tool that detects faces in images and video, tracks each person across frames and hides them with emoji, blur, pixelation or a solid cover. Everything runs in your browser with no uploads and no accounts. It now also has an anonymous one-to-one stranger chat where shared photos have faces masked before they are sent.',
+      responsibilities: [
+        'Built 100% on-device face detection and multi-person video tracking with MediaPipe Tasks Vision (WASM), keeping stable IDs through motion and occlusions',
+        'Added per-person masking (Emoji, Blur, Pixelate, Solid) with draggable and pinch-resizable emoji, adjustable confidence and manual box corrections',
+        'Export happens locally: PNG or JPEG with EXIF stripped, and MP4 or WebM through WebCodecs and Mediabunny with the original audio kept',
+        'Launched anonymous stranger chat with no sign-up and nothing stored, where photos and selfie-camera shots are face-masked before they are shared',
+        'Shipped feature, how-it-works, privacy and FAQ pages plus a blog of guides, with structured data, to be found in search',
+      ],
+      technologies: [
+        'Next.js',
+        'TypeScript',
         'MediaPipe',
+        'Supabase',
         'WebCodecs',
-        'Canvas API',
         'Zustand',
         'Tailwind CSS',
       ],
@@ -55,6 +91,7 @@ const Building = () => {
     {
       role: 'Creator & Developer',
       name: 'LetsCopy',
+      tagline: 'Copy on one device, paste on another over WiFi. No more emailing yourself.',
       period: '2025',
       type: 'Productivity Tool',
       description:
@@ -71,6 +108,7 @@ const Building = () => {
     {
       role: 'Ideator & Developer',
       name: 'Twitter-X Analytics',
+      tagline: 'Engagement insights for X that usually sit behind a paywall.',
       period: '2025',
       type: 'Web Application',
       link: 'https://twitter-x-analytics.streamlit.app',
@@ -88,6 +126,8 @@ const Building = () => {
     {
       role: 'Open Source Contributor',
       name: 'Apache Airflow',
+      logo: '/logos/airflow.png',
+      tagline: 'Code and docs contributions to the open-source workflow scheduler.',
       period: '2024',
       type: 'Open Source',
       link: 'https://github.com/apache/airflow',
@@ -104,6 +144,7 @@ const Building = () => {
     {
       role: 'Technical Partner',
       name: 'Your Next Big Idea',
+      tagline: "Have an idea and need an engineer? Let's build it together.",
       period: 'Future',
       type: 'Collaboration',
       isCollaboration: true,
@@ -120,123 +161,134 @@ const Building = () => {
     },
   ];
 
+  // One project open at a time; its details show in a panel under its row.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const toggle = (i: number) => setOpenIndex((prev) => (prev === i ? null : i));
+
+  const featured = projects.slice(0, 2);
+  const compact = projects.filter((p) => !p.isCollaboration).slice(2);
+  const collab = projects.find((p) => p.isCollaboration);
+  const offset = (p: BuildingProject) => projects.indexOf(p);
+
+  const renderPanel = (rowProjects: BuildingProject[]) => {
+    const project = rowProjects.find((p) => offset(p) === openIndex);
+    if (!project) return null;
+    return (
+      <div className="project-panel" aria-live="polite">
+        <div className="project-panel-intro">
+          <h4>{project.name}</h4>
+          <p>{project.description}</p>
+        </div>
+        <ul className="project-panel-list">
+          {project.responsibilities.map((item) => (
+            <li key={item}>
+              <Check size={13} className="item-check" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  };
+
+  const renderCard = (project: BuildingProject, isFeatured: boolean) => {
+    const i = offset(project);
+    const isOpen = openIndex === i;
+    let linkLabel: string | null = null;
+    if (project.link) {
+      const url = new URL(project.link);
+      const host = url.host.replace(/^www\./, '');
+      linkLabel = host === 'github.com' ? url.pathname.replace(/^\//, '') : host;
+    }
+    return (
+      <article
+        key={project.name}
+        className={`project-card bento-card${isFeatured ? ' is-featured' : ''}${isOpen ? ' is-open' : ''}`}
+      >
+        <div className="project-top">
+          <span className={`project-icon-box${project.logo ? ' has-logo' : ''}`}>
+            {project.logo ? (
+              <img src={project.logo} alt="" width={36} height={36} loading="lazy" />
+            ) : (
+              project.icon
+            )}
+          </span>
+          <span className="project-meta">{project.type}</span>
+        </div>
+
+        <h3 className="project-name">{project.name}</h3>
+        <p className="project-tagline">{project.tagline}</p>
+
+        <div className="project-tags">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span key={tech} className="badge">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="project-actions">
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-visit"
+            >
+              <span className="project-visit-text">{linkLabel}</span>
+              <ExternalLink size={13} />
+            </a>
+          )}
+          <button
+            type="button"
+            className="project-details-toggle"
+            onClick={() => toggle(i)}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            <span>{isOpen ? 'Hide details' : 'Details'}</span>
+          </button>
+        </div>
+
+      </article>
+    );
+  };
+
   return (
     <section id="building" className="building section">
       <div className="container">
-        <div className="section-header">
+        <header className="page-header">
           <span className="section-eyebrow">Building</span>
-          <h2>Building</h2>
-          <p className="section-description">My solo projects and entrepreneurial endeavors</p>
+          <h1 className="page-title">Things I've built</h1>
+          <p className="section-description">
+            Solo products and open source. Open a card for the details.
+          </p>
+        </header>
+
+        <div className="project-grid">
+          <div className="project-row project-row-featured">
+            {featured.map((project) => renderCard(project, true))}
+            {renderPanel(featured)}
+          </div>
+          <div className="project-row project-row-compact">
+            {compact.map((project) => renderCard(project, false))}
+            {renderPanel(compact)}
+          </div>
         </div>
 
-        <div className="building-list">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className={`building-card bento-card ${
-                project.isCollaboration ? 'collaboration-card' : ''
-              }`}
-            >
-              <div className="building-header">
-                <div className="building-title-group">
-                  <div className="project-icon-box">{project.icon}</div>
-                  <div>
-                    <div className="building-name-row">
-                      <h3 className="building-role">{project.name}</h3>
-                      {project.link && (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="building-icon-link"
-                          aria-label={project.name}
-                          title={project.link}
-                        >
-                          {project.link.includes('github.com') ? (
-                            <Github size={15} />
-                          ) : (
-                            <ExternalLink size={15} />
-                          )}
-                        </a>
-                      )}
-                    </div>
-                    <div className="project-info">
-                      <span className="project-role-label">{project.role}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="building-meta">
-                  <span className="period-pill">{project.period}</span>
-                  <span className="badge">{project.type}</span>
-                </div>
-              </div>
-
-              <p className="building-description">{project.description}</p>
-
-              {project.link && (
-                <div className="project-external-link">
-                  <span className="link-label">
-                    {project.link.includes('github.com') ? 'Github link:' : 'Website:'}
-                  </span>
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="website-link"
-                  >
-                    {project.link}
-                  </a>
-                </div>
-              )}
-
-              <div className="responsibilities-section">
-                <h4 className="section-subtitle">
-                  {project.isCollaboration ? 'What I Bring to the Table' : 'Key Features'}
-                </h4>
-                <ul className="responsibilities-list">
-                  {project.responsibilities.map((responsibility, idx) => (
-                    <li key={idx} className="responsibility-item">
-                      <Check size={14} className="item-check" />
-                      <span>{responsibility}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="building-footer-row">
-                <div className="technologies-section">
-                  <h4 className="section-subtitle">
-                    {project.isCollaboration ? 'The Formula' : 'Technologies Used'}
-                  </h4>
-                  <div className="technologies-list">
-                    {project.technologies.map((tech, idx) => (
-                      <span key={idx} className="badge">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {project.isCollaboration && (
-                  <div className="collaboration-action">
-                    <a
-                      href="/contact"
-                      className="btn btn-primary"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                      }}
-                    >
-                      <span>Let's Build It</span>
-                      <ArrowRight size={15} />
-                    </a>
-                  </div>
-                )}
-              </div>
+        {collab && (
+          <div className="collab-strip">
+            <div>
+              <span className="section-eyebrow">Open to partnering</span>
+              <h2>{collab.name}</h2>
+              <p>{collab.tagline}</p>
             </div>
-          ))}
-        </div>
+            <a href="/contact" className="btn btn-primary">
+              <span>Let's Build It</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

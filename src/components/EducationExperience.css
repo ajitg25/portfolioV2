@@ -1,12 +1,3 @@
-.page-header {
-  margin-bottom: 4rem;
-}
-
-.page-title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  margin-bottom: 0.75rem;
-}
-
 /* Mono jump bar */
 .jump-bar {
   display: flex;

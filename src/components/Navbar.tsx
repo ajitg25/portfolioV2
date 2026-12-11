@@ -21,8 +21,8 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
   const navItems: { name: string; path: string; section: SectionId }[] = [
     { name: 'Home', path: '/', section: 'home' },
     { name: 'Experience', path: '/experience', section: 'experience' },
-    { name: 'Freelance', path: '/freelance', section: 'freelance' },
     { name: 'Building', path: '/building', section: 'building' },
+    { name: 'Freelance', path: '/freelance', section: 'freelance' },
     { name: 'Hackathons', path: '/hackathons', section: 'hackathons' },
     { name: 'Hobbies', path: '/hobbies', section: 'hobbies' },
     { name: 'Contact', path: '/contact', section: 'contact' },

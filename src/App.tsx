@@ -176,7 +176,8 @@ function App({ initialPath }: AppProps) {
       <TopoBackground />
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
-      {activeSection !== 'contact' && <ContactCta />}
+      {/* Building has its own "Let's build" strip, so it skips the generic contact banner. */}
+      {activeSection !== 'contact' && activeSection !== 'building' && <ContactCta />}
       <Footer />
       <Analytics />
     </div>
