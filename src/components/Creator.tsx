@@ -20,6 +20,7 @@ const CREATOR_LINKS: { name: string; url: string; status: 'good' | 'warn' | 'bad
   { name: 'Tutti', url: 'https://tutti.so/', status: 'warn' },
   { name: 'Bandwagon', url: 'https://bandwagon.works/', status: 'warn' },
   { name: 'MadeForCollab', url: 'https://www.madeforcollab.com/creators', status: 'warn' },
+  { name: 'The Belt', url: 'https://thebelt.lol/', status: 'warn' },
   { name: 'Celebex', url: 'https://celebex.notpeople.ai/', status: 'warn' },
 ];
 
