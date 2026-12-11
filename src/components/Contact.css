@@ -1,24 +1,48 @@
+/* The Contact page fills the screen: the section grows to the footer and the
+   info cards and the form stretch to the same height. */
+.main-content:has(> .contact) {
+  display: flex;
+  flex-direction: column;
+}
+
 .contact {
-  padding-top: 4rem;
-  padding-bottom: 0;
-  border-top: 1px solid var(--border-color);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+  padding-bottom: 1rem;
+}
+
+.contact > .container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact .page-header {
+  margin-bottom: 2rem;
 }
 
 .contact-content {
+  flex: 1;
   display: grid;
   grid-template-columns: 1fr 1.35fr;
   gap: 1.25rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-info {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
+}
+
+.contact-info > .bento-card {
+  flex: 1;
 }
 
 .info-card {
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 .info-card-head {
@@ -53,7 +77,7 @@
 }
 
 .social-links {
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 .social-links h4 {
@@ -90,19 +114,30 @@
 }
 
 .contact-form {
-  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group:has(textarea) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 .form-group input,
@@ -132,6 +167,7 @@
 }
 
 .form-group textarea {
+  flex: 1;
   resize: vertical;
   min-height: 135px;
 }
@@ -184,6 +220,14 @@
 @media (max-width: 860px) {
   .contact-content {
     grid-template-columns: 1fr;
+  }
+
+  .contact-info > .bento-card {
+    flex: none;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
   }
 }
 

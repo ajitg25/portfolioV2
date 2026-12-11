@@ -108,12 +108,13 @@ const Contact = () => {
   return (
     <section id="contact" className="contact section">
       <div className="container">
-        <div className="section-header">
-          <h2>Get In Touch</h2>
+        <header className="page-header">
+          <span className="section-eyebrow">Contact</span>
+          <h1 className="page-title">Get in touch</h1>
           <p className="section-description">
             Let's connect and discuss opportunities or collaborations
           </p>
-        </div>
+        </header>
 
         <div className="contact-content">
           <div className="contact-info">
