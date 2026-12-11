@@ -230,13 +230,6 @@ const Contact = () => {
           </form>
         </div>
       </div>
-
-      <footer className="footer">
-        <div className="container footer-inner">
-          <p>© 2026 Ajit Gupta</p>
-          <p className="footer-tagline">Crafted with 💜 and lots of tokens</p>
-        </div>
-      </footer>
     </section>
   );
 };

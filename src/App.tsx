@@ -11,6 +11,8 @@ import Navbar from './components/Navbar';
 import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
+import Footer from './components/Footer';
+import ContactCta from './components/ContactCta';
 import {
   SITE_URL,
   getRouteMeta,
@@ -175,7 +177,8 @@ function App({ initialPath }: AppProps) {
     <div className="app" onClick={handleAppClick}>
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
-      {activeSection !== 'contact' && <Contact />}
+      {activeSection !== 'contact' && <ContactCta />}
+      <Footer />
       <Analytics />
     </div>
   );

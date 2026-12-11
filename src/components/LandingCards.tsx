@@ -5,7 +5,6 @@ import {
   Hammer,
   Cpu,
   Mountain,
-  CloudCog,
   ArrowUpRight,
 } from 'lucide-react';
 import './LandingCards.css';
@@ -15,37 +14,37 @@ const LandingCards = () => {
     {
       icon: <GraduationCap size={18} />,
       question: 'Where did this guy study?',
-      subtitle: 'Educational Background',
+      subtitle: 'BMS College of Engineering',
       path: '/experience',
     },
     {
       icon: <Trophy size={18} />,
       question: 'Has he won any hackathons?',
-      subtitle: 'Projects & Competitions',
+      subtitle: '10+ hackathons, national and college level',
       path: '/hackathons',
     },
     {
       icon: <Briefcase size={18} />,
       question: "What's his work experience?",
-      subtitle: 'Internships & Jobs',
+      subtitle: '6 roles including Hinge Health, Samsung and IISc',
       path: '/experience',
     },
     {
       icon: <Hammer size={18} />,
       question: 'What is he building?',
-      subtitle: 'Solo Projects',
+      subtitle: "See what I'm shipping and check the progress",
       path: '/building',
     },
     {
       icon: <Cpu size={18} />,
       question: 'What can he actually do?',
-      subtitle: 'Technical Skills',
+      subtitle: 'The tools I reach for, and what I do with them',
       path: '/skills',
     },
     {
       icon: <Mountain size={18} />,
-      question: 'Does he has a life or only tech?',
-      subtitle: 'Hobbies & Interests',
+      question: 'Does he have a life or only tech?',
+      subtitle: 'Get to know me better, beyond the code',
       path: '/hobbies',
     },
   ];
@@ -53,39 +52,25 @@ const LandingCards = () => {
   return (
     <section className="landing-bento">
       <div className="container">
-        <div className="landing-bento-header">
-          <div>
-            <h2>Explore My World</h2>
-            <p className="section-description">Click a card to navigate</p>
-          </div>
+        <div className="section-header">
+          <span className="section-eyebrow">Trail waypoints</span>
+          <h2>Explore My World</h2>
+          <p className="section-description">Pick a waypoint, or scan the highlights right here.</p>
         </div>
 
         <div className="bento-nav-grid grid grid-3">
           {cards.map((card) => (
-            <a key={card.question} href={card.path} className="bento-nav-card bento-card">
+            <a key={card.path + card.question} href={card.path} className="bento-nav-card bento-card">
               <div className="bento-nav-top">
-                <div className="bento-nav-icon">{card.icon}</div>
+                <div className="bento-nav-id">
+                  <span className="bento-nav-icon">{card.icon}</span>
+                </div>
                 <ArrowUpRight size={16} className="bento-nav-arrow" />
               </div>
               <h3 className="bento-nav-question">{card.question}</h3>
               <p className="bento-nav-subtitle">{card.subtitle}</p>
             </a>
           ))}
-
-          <a href="/freelance" className="bento-nav-card bento-nav-wide bento-card">
-            <div className="bento-wide-left">
-              <div className="bento-nav-icon">
-                <CloudCog size={18} />
-              </div>
-              <div>
-                <h3 className="bento-nav-question">Freelance Projects</h3>
-                <p className="bento-nav-subtitle">
-                  Professional client work and custom solutions
-                </p>
-              </div>
-            </div>
-            <ArrowUpRight size={16} className="bento-nav-arrow" />
-          </a>
         </div>
       </div>
     </section>

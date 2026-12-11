@@ -1,10 +1,18 @@
-import { ArrowRight, Mail, Layers, Code2, Briefcase } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
+import TopoBackground from './TopoBackground';
 import './Hero.css';
+
+const stats = [
+  { value: '10+', label: 'Hackathons' },
+  { value: '10+', label: 'Projects' },
+  { value: '05', label: 'Internships' },
+];
 
 const Hero = () => {
   return (
     <section id="home" className="hero section">
-      <div className="container">
+      <TopoBackground />
+      <div className="container hero-inner">
         <div className="hero-grid">
           <div className="hero-content">
             <div className="hero-badge">
@@ -12,16 +20,14 @@ const Hero = () => {
               <span>Available for opportunities</span>
             </div>
 
-            <h1 className="hero-title">Hi, I'm Ajit Gupta</h1>
-
-            <p className="hero-subtitle">
-              Software Developer passionate about building scalable solutions
-            </p>
+            <h1 className="hero-title">
+              Building <em>scalable</em> systems &amp; data pipelines.
+            </h1>
 
             <p className="hero-description">
-              Have 2+ years of experience in backend development, AWS, data engineering, machine
-              learning, and MLOps. Experienced in building production-grade applications and
-              optimizing large-scale data pipelines.
+              I'm a Software Developer with 2+ years of experience in backend development, AWS, data
+              engineering, and MLOps. I build production-grade applications and optimize large-scale
+              data pipelines.
             </p>
 
             <div className="hero-buttons">
@@ -36,7 +42,11 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <figure className="hero-visual plate">
+            <div className="plate-bar plate-bar-top">
+              <span>Fig 01 // Field sketch &amp; scale</span>
+              <span>SDE-2 · Hinge Health</span>
+            </div>
             <img
               src="/hero-mountains.jpg"
               alt="Minimalist ink sketch of mountains and pine trees"
@@ -46,43 +56,20 @@ const Hero = () => {
               decoding="async"
               className="hero-illustration"
             />
-          </div>
+            <div className="plate-bar plate-bar-bottom">
+              <span>Stack: Python · AWS · PySpark · K8s</span>
+              <span>Elev: 2+ yrs</span>
+            </div>
+          </figure>
         </div>
 
         <div className="hero-stats-bar">
-          <div className="stat-item">
-            <div className="stat-icon">
-              <Code2 size={18} />
+          {stats.map((stat) => (
+            <div className="stat-item" key={stat.label}>
+              <div className="stat-number">{stat.value}</div>
+              <div className="stat-label">{stat.label}</div>
             </div>
-            <div>
-              <div className="stat-number">10+</div>
-              <div className="stat-label">Hackathons</div>
-            </div>
-          </div>
-
-          <div className="stat-divider" aria-hidden="true"></div>
-
-          <div className="stat-item">
-            <div className="stat-icon">
-              <Layers size={18} />
-            </div>
-            <div>
-              <div className="stat-number">10+</div>
-              <div className="stat-label">Projects</div>
-            </div>
-          </div>
-
-          <div className="stat-divider" aria-hidden="true"></div>
-
-          <div className="stat-item">
-            <div className="stat-icon">
-              <Briefcase size={18} />
-            </div>
-            <div>
-              <div className="stat-number">5</div>
-              <div className="stat-label">Internships</div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

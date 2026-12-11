@@ -42,7 +42,7 @@
 
 .skill-badge {
   font-size: 0.85rem;
-  padding: 0.35rem 0.75rem;
+  padding: 0.25rem 0.75rem;
   background: var(--bg-subtle);
   color: var(--text-primary);
   border-color: var(--border-color);
