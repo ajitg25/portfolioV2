@@ -16,10 +16,6 @@
   border-top: 1px solid var(--border-color);
 }
 
-.landing-items li {
-  border-bottom: 1px solid var(--border-color);
-}
-
 .landing-item {
   display: flex;
   align-items: center;
@@ -28,6 +24,9 @@
   padding: 1.25rem 0;
   text-decoration: none;
   color: inherit;
+  /* The row's bottom line lives on the link so it can change colour on hover */
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color var(--transition-fast);
 }
 
 .landing-item-text {
@@ -55,12 +54,14 @@
   transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
-.landing-item:hover .landing-question {
-  color: var(--accent-text);
+.landing-item:hover,
+.landing-item:focus-visible {
+  border-bottom-color: var(--accent);
 }
 
-.landing-item:hover .landing-arrow {
-  color: var(--accent-text);
+.landing-item:hover .landing-arrow,
+.landing-item:focus-visible .landing-arrow {
+  color: var(--accent);
   transform: translate(2px, -2px);
 }
 

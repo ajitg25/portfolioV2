@@ -224,7 +224,6 @@ const Hero = () => {
 
           <figure className="hero-visual plate">
             <div className="plate-bar plate-bar-top">
-              <span>Fig 01 // Field sketch &amp; scale</span>
               <span>SDE-2 · Hinge Health</span>
             </div>
             <div
