@@ -4,8 +4,6 @@ import './CreatorWall.css';
 const logo = (domain: string) =>
   `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
 
-const totalPosts = BRANDS.reduce((n, b) => n + b.posts.length, 0);
-
 const XMark = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -16,13 +14,11 @@ const CreatorWall = () => (
   <section id="creator" className="creator-page section">
     <div className="container">
       <header className="page-header">
-        <h1 className="page-title">Brands I post for</h1>
+        <h1 className="page-title">Brands I&apos;ve worked with</h1>
         <p className="section-description">
-          {BRANDS.length} brands, {totalPosts} paid posts on X (
           <a href="https://x.com/unfiltered_ajit" target="_blank" rel="noopener noreferrer">
             @unfiltered_ajit
           </a>
-          )
         </p>
       </header>
 
