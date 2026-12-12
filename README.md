@@ -13,6 +13,7 @@ The design is called **Topographic Blueprint**: warm paper, serif headings, mono
 | `/building` | Solo products and open source, with a details panel under each row |
 | `/freelance` | Client systems, each with a short flow of how it works. Ordered from most to least complex |
 | `/hackathons` | Podium finishes, other highlights, and a plain list of the rest |
+| `/creator` | Brands I have worked with: an X mark in the middle with brand logos around it, each opening its post on X |
 | `/hobbies` | Sketch carousel and gallery, plus the other hobbies |
 | `/contact` | Contact form (EmailJS) and social links |
 
@@ -56,14 +57,21 @@ src/
   components/          One component and one CSS file per page or section
   data/
     sketches.ts        File names of the sketches shown on /hobbies
+    creatorBrands.ts   Brands and post links shown on /creator
 scripts/prerender.mjs  Builds static HTML per route and the sitemap
 public/
   logos/               Project logos used on /building
   hero-mountains.jpg   Sketch on the home page
   hero-trek.jpg        Photo revealed by the sketch lens
   assets/sketch/       Hobby sketches
-vercel.json            Clean URLs, redirects (/skills, /education), caching
+vercel.json            Clean URLs, redirects (apex to www, /skills, /education), caching
 ```
+
+## SEO and AI discovery
+
+- `scripts/prerender.mjs` writes per-route title, description, canonical and Open Graph tags, a `BreadcrumbList` for sub-routes, `sitemap.xml`, and a `404.html` (`noindex`) that Vercel serves with a real 404
+- `public/llms.txt` (page index), `public/llms-full.txt` (all content in one file) and `public/ai.txt` are static, so update them by hand when page content changes
+- New pages go in `src/routes.ts`; the sitemap picks them up on the next build
 
 ## Design system
 

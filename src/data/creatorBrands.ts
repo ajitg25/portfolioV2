@@ -16,9 +16,9 @@ export const BRANDS: Brand[] = [
     name: 'Thita',
     domain: 'thita.ai',
     posts: [
+      { url: 'https://x.com/unfiltered_ajit/status/2123769610667270309' },
       { url: 'https://x.com/unfiltered_ajit/status/2061834700315070961' },
       { url: 'https://x.com/unfiltered_ajit/status/2106028889709711464' },
-      { url: 'https://x.com/unfiltered_ajit/status/2123769610667270309' },
     ],
   },
   {
@@ -47,12 +47,12 @@ export const BRANDS: Brand[] = [
   {
     name: 'AISA',
     domain: 'aisa.one',
-    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2127354334572872188' }],
+    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2130619300558102631' }],
   },
   {
-    name: 'AITopia',
-    domain: 'aitopia.ai',
-    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2109971675131662799' }],
+    name: 'Adaption Labs',
+    domain: 'adaptionlabs.ai',
+    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2127737481915445580' }],
   },
   {
     name: 'Octen',
