@@ -3,12 +3,16 @@ import { Check, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
 import Skills from './Skills';
 import './EducationExperience.css';
 
-/** Wraps figures such as "10,000+ exercise videos weekly" or "500 concurrent jobs" in <strong>. */
-const NUMBER_PATTERN =
-  /(\d[\d,]*(?:\.\d+)?[+%]?(?:\s(?:exercise videos weekly|exercise videos|concurrent jobs))?)/g;
+/** Figures such as "10,000+ exercise videos weekly" or "500 concurrent jobs". */
+const NUMBER_SOURCE =
+  '\\d[\\d,]*(?:\\.\\d+)?[+%]?(?:\\s(?:exercise videos weekly|exercise videos|concurrent jobs))?';
 
-const highlightNumbers = (text: string) =>
-  text.split(NUMBER_PATTERN).map((part, i) =>
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Bolds figures plus any key phrases listed for the role. */
+const highlight = (text: string, phrases: string[] = []) => {
+  const pattern = new RegExp(`(${[NUMBER_SOURCE, ...phrases.map(escapeRegExp)].join('|')})`, 'g');
+  return text.split(pattern).map((part, i) =>
     i % 2 === 1 ? (
       <strong key={i} className="exp-num">
         {part}
@@ -17,6 +21,7 @@ const highlightNumbers = (text: string) =>
       part
     )
   );
+};
 
 const roleTitle = (role: string) => role.split(',')[0];
 
@@ -63,6 +68,7 @@ const EducationExperience = () => {
       role: 'SDE-2, Hinge Health',
       company: 'Hinge Health',
       location: 'Bangalore',
+      highlights: ['PySpark pipelines', 'event-driven microservices'],
       period: 'Jul 2024 - Ongoing',
       type: 'Full-time',
       description:
@@ -94,7 +100,7 @@ const EducationExperience = () => {
       role: 'SDE Intern, Hinge Health',
       company: 'Hinge Health',
       location: 'Bangalore',
-      period: 'Aug 2023 - June 2024',
+      period: 'Aug 2023 - Jun 2024',
       type: 'Internship',
       description:
         'Developed and maintained FastAPI-based computer vision microservice processing 10,000+ exercise videos weekly for near real-time batch tracking. Architected scalable AWS infrastructure supporting multi-version CV engine deployment with auto-scaling ECS clusters handling up to 500 concurrent jobs during peak loads.',
@@ -248,7 +254,6 @@ const EducationExperience = () => {
             {visibleInternships.map((item, index) => {
               const isExpanded = Boolean(expandedRoles[index]);
               const isCurrent = index === 0;
-              const isLast = index === visibleInternships.length - 1;
               return (
                 <li key={item.period} className={`exp-item${isCurrent ? ' is-current' : ''}`}>
                   <div className="exp-meta">
@@ -258,17 +263,12 @@ const EducationExperience = () => {
                     </span>
                   </div>
 
-                  <div className="exp-rail" aria-hidden="true">
-                    <span className="exp-dot"></span>
-                    {!isLast && <span className="exp-line"></span>}
-                  </div>
-
-                  <article className="exp-card bento-card">
+                  <article className="exp-card">
                     <h3 className="exp-role">
                       {roleTitle(item.role)} <span className="exp-company">@ {item.company}</span>
                     </h3>
 
-                    <p className="exp-summary">{highlightNumbers(item.description)}</p>
+                    <p className="exp-summary">{highlight(item.description, item.highlights)}</p>
 
                     <button
                       type="button"
@@ -347,7 +347,7 @@ const EducationExperience = () => {
 
           <div className="edu-stack">
             {visibleEducation.map((edu) => (
-              <article key={edu.degree} className="edu-card bento-card">
+              <article key={edu.degree} className="edu-card">
                 <div className="edu-card-top">
                   <div className="edu-title-block">
                     <h3 className="edu-degree">{edu.degree}</h3>

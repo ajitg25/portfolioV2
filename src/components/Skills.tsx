@@ -1,4 +1,3 @@
-import { Code2, Layers, Database, Cpu } from 'lucide-react';
 import './Skills.css';
 
 interface SkillsProps {
@@ -10,12 +9,10 @@ const Skills = ({ embedded = false }: SkillsProps) => {
   const skillCategories = [
     {
       title: 'Languages',
-      icon: <Code2 size={18} />,
       skills: ['Python', 'TypeScript', 'C++', 'SQL', 'Terraform'],
     },
     {
       title: 'Frameworks',
-      icon: <Layers size={18} />,
       skills: [
         'Nest.js',
         'FastAPI',
@@ -30,12 +27,10 @@ const Skills = ({ embedded = false }: SkillsProps) => {
     },
     {
       title: 'Databases',
-      icon: <Database size={18} />,
       skills: ['MySQL', 'Postgres', 'MongoDB', 'BigQuery'],
     },
     {
       title: 'Tools & Cloud',
-      icon: <Cpu size={18} />,
       skills: [
         'AWS',
         'GCP',
@@ -64,23 +59,18 @@ const Skills = ({ embedded = false }: SkillsProps) => {
           <p className="section-description">Technologies and tools I work with</p>
         </div>
 
-        <div className="skills-grid grid grid-2">
-          {skillCategories.map((category, index) => (
-            <div key={index} className="skill-category bento-card">
-              <div className="category-header">
-                <div className="category-icon">{category.icon}</div>
-                <h3 className="category-title">{category.title}</h3>
-              </div>
-              <div className="skills-list">
-                {category.skills.map((skill, idx) => (
-                  <span key={idx} className="skill-badge badge">
-                    {skill}
-                  </span>
+        <ul className="skills-rows">
+          {skillCategories.map((category) => (
+            <li key={category.title} className="skills-row">
+              <h3 className="category-title">{category.title}</h3>
+              <ul className="skill-items">
+                {category.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

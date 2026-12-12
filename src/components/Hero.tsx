@@ -273,7 +273,7 @@ const Hero = () => {
               <span ref={ringRef} className="hero-lens-ring" aria-hidden="true" />
             </div>
             <div className="plate-bar plate-bar-bottom">
-              <span>Stack: Python · TypeScript · AWS · PySpark · K8s</span>
+              <span>Stack: Python · TypeScript · AWS · PySpark</span>
             </div>
           </figure>
         </div>
