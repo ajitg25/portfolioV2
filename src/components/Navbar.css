@@ -161,6 +161,17 @@
   transform: rotate(-45deg) translate(4px, -4.5px);
 }
 
+/* Desktop: logo left, links pushed to the right edge */
+@media (min-width: 961px) {
+  .nav-links {
+    margin-left: auto;
+  }
+
+  .nav-right {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
   .hamburger {
     display: flex;
