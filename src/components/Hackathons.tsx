@@ -80,7 +80,7 @@ const Hackathons = () => {
       event: 'Blockchain Healthcare Hackathon',
       position: 'First Internship Offer 🎯',
       description:
-        'Developed a blockchain-based medical records management system that revolutionizes patient data storage and accessibility. Implemented Tesseract OCR to extract data from medical reports and store it securely on a blockchain network. The solution ensures tamper-proof medical records and provides doctors with complete patient medical history throughout their lifetime, enhancing healthcare delivery and patient privacy.',
+        'Developed a blockchain-based medical records management system for patient data storage and accessibility. Implemented Tesseract OCR to extract data from medical reports and store it securely on a blockchain network. The solution ensures tamper-proof medical records and provides doctors with complete patient medical history throughout their lifetime, enhancing healthcare delivery and patient privacy.',
       technologies: [
         'Blockchain',
         'Tesseract OCR',
@@ -363,7 +363,6 @@ const Hackathons = () => {
     <section id="hackathons" className="hackathons section">
       <div className="container">
         <header className="page-header">
-          <span className="section-eyebrow">Hackathons</span>
           <h1 className="page-title">Hackathons &amp; competitions</h1>
           <p className="section-description">
             Built in a weekend, judged on the spot. Here is how it went.

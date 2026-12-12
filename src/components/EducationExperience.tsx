@@ -132,7 +132,7 @@ const EducationExperience = () => {
         'Developed Android application (Java) to scan nearby WiFi networks and push structured signal data to MongoDB in real-time',
         'Designed and implemented backend ETL service to clean and transform raw WiFi scan data',
         'Extracted relevant features and prepared high-quality datasets for model training and inference',
-        'Exposed ML model via Flask-based REST API for seamless client integration',
+        'Exposed ML model via Flask-based REST API for client integration',
         'Enabled automatic switching to best available network for high-quality connectivity',
       ],
       technologies: [
@@ -200,7 +200,7 @@ const EducationExperience = () => {
       period: 'Mar 2022 - Aug 2022',
       type: 'Hybrid Internship',
       description:
-        'First internship through college-company collaboration. Worked on cutting-edge computer vision projects for aquaculture applications, focusing on optimizing object detection models and deploying them on edge devices.',
+        'First internship through college-company collaboration. Worked on computer vision projects for aquaculture applications, focusing on optimizing object detection models and deploying them on edge devices.',
       responsibilities: [
         'Explored and compared different YOLO models and experimented with CNN-based approaches to optimize object detection performance',
         'Developed and deployed ML models on Raspberry Pi for real-time shrimp identification and disease prediction',
@@ -226,7 +226,6 @@ const EducationExperience = () => {
     <section id="internships" className="edu-exp section">
       <div className="container">
         <header className="page-header">
-          <span className="section-eyebrow">Background</span>
           <h1 className="page-title">Experience &amp; Stack</h1>
           <p className="section-description">
             Where I've worked, what I build with, and where I studied.
@@ -242,7 +241,6 @@ const EducationExperience = () => {
 
         <div id="work" className="exp-section">
           <div className="section-header">
-            <span className="section-eyebrow">Experience</span>
             <h2>Work experience</h2>
           </div>
 
@@ -344,7 +342,6 @@ const EducationExperience = () => {
 
         <div id="academics" className="exp-section">
           <div className="section-header">
-            <span className="section-eyebrow">Academic basecamp</span>
             <h2>Education</h2>
           </div>
 

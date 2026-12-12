@@ -60,7 +60,6 @@ const Skills = ({ embedded = false }: SkillsProps) => {
     <section id="skills" className={`skills${embedded ? ' skills-embedded' : ' section'}`}>
       <div className="container">
         <div className="section-header">
-          <span className="section-eyebrow">Technical stack</span>
           <h2>Technical skills</h2>
           <p className="section-description">Technologies and tools I work with</p>
         </div>

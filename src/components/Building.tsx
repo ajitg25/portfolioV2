@@ -1,17 +1,5 @@
 import { useState } from 'react';
-import {
-  EyeOff,
-  Building2,
-  ClipboardCopy,
-  BarChart3,
-  Wind,
-  Handshake,
-  ExternalLink,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  ArrowRight,
-} from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, ArrowRight, ExternalLink } from 'lucide-react';
 import './Building.css';
 
 interface BuildingProject {
@@ -27,7 +15,6 @@ interface BuildingProject {
   description: string;
   responsibilities: string[];
   technologies: string[];
-  icon: React.ReactNode;
 }
 
 const Building = () => {
@@ -58,7 +45,6 @@ const Building = () => {
         'Tailwind CSS',
         'Vitest',
       ],
-      icon: <Building2 size={18} />,
     },
     {
       role: 'Creator & Developer',
@@ -86,7 +72,6 @@ const Building = () => {
         'Zustand',
         'Tailwind CSS',
       ],
-      icon: <EyeOff size={18} />,
     },
     {
       role: 'Creator & Developer',
@@ -95,7 +80,7 @@ const Building = () => {
       period: '2025',
       type: 'Productivity Tool',
       description:
-        'A seamless cross-device clipboard synchronization tool designed to eliminate the friction of transferring text between devices. It solves the common problem of "emailing yourself" by enabling instant copy-paste functionality across all devices connected to the same WiFi network.',
+        'A cross-device clipboard sync tool that removes the need to move text between devices by hand. It solves the common problem of "emailing yourself" by enabling instant copy-paste functionality across all devices connected to the same WiFi network.',
       responsibilities: [
         'Developed a real-time clipboard synchronization engine using Python and socket programming',
         'Implemented a lightweight background service that monitors clipboard changes and broadcasts them to connected peers',
@@ -103,7 +88,6 @@ const Building = () => {
         'Created a unified experience for users working across multiple ecosystems (Windows, Mac, Mobile)',
       ],
       technologies: ['Python', 'Networking', 'Sockets', 'Cross-platform', 'Automation'],
-      icon: <ClipboardCopy size={18} />,
     },
     {
       role: 'Ideator & Developer',
@@ -113,7 +97,7 @@ const Building = () => {
       type: 'Web Application',
       link: 'https://twitter-x-analytics.streamlit.app',
       description:
-        'An analytics platform designed to democratize access to Twitter/X insights. This tool empowers non-premium users with detailed engagement metrics and performance analysis that are typically locked behind paywalls, helping creators understand their audience better.',
+        'An analytics app that gives non-premium users the Twitter/X engagement metrics and performance analysis that are usually locked behind paywalls, so creators can understand their audience.',
       responsibilities: [
         'Built an interactive dashboard using Streamlit to visualize engagement metrics and tweet performance',
         'Developed data processing pipelines to analyze user activity and generate actionable insights',
@@ -121,7 +105,6 @@ const Building = () => {
         'Deployed the application on Streamlit Cloud ensuring high availability and easy public access',
       ],
       technologies: ['Python', 'Streamlit', 'Pandas', 'Data Visualization', 'Analytics'],
-      icon: <BarChart3 size={18} />,
     },
     {
       role: 'Open Source Contributor',
@@ -139,7 +122,6 @@ const Building = () => {
         'Enhanced documentation to assist new users and developers',
       ],
       technologies: ['Python', 'Airflow', 'Git', 'Open Source', 'CI/CD'],
-      icon: <Wind size={18} />,
     },
     {
       role: 'Technical Partner',
@@ -157,7 +139,6 @@ const Building = () => {
         'Collaborative problem solving and product strategy',
       ],
       technologies: ['Your Vision', '+', 'My Engineering', '=', 'Innovation'],
-      icon: <Handshake size={18} />,
     },
   ];
 
@@ -211,13 +192,18 @@ const Building = () => {
         className={`project-card bento-card${isFeatured ? ' is-featured' : ''}${isOpen ? ' is-open' : ''}`}
       >
         <div className="project-top">
-          <span className={`project-icon-box${project.logo ? ' has-logo' : ''}`}>
-            {project.logo ? (
-              <img src={project.logo} alt="" width={36} height={36} loading="lazy" />
-            ) : (
-              project.icon
-            )}
-          </span>
+          {project.logo ? (
+            <img
+              className="project-logo"
+              src={project.logo}
+              alt=""
+              width={36}
+              height={36}
+              loading="lazy"
+            />
+          ) : (
+            <span />
+          )}
           <span className="project-meta">{project.type}</span>
         </div>
 
@@ -225,7 +211,7 @@ const Building = () => {
         <p className="project-tagline">{project.tagline}</p>
 
         <div className="project-tags">
-          {project.technologies.slice(0, 4).map((tech) => (
+          {project.technologies.slice(0, 3).map((tech) => (
             <span key={tech} className="badge">
               {tech}
             </span>
@@ -263,7 +249,6 @@ const Building = () => {
     <section id="building" className="building section">
       <div className="container">
         <header className="page-header">
-          <span className="section-eyebrow">Building</span>
           <h1 className="page-title">Things I've built</h1>
           <p className="section-description">
             Solo products and open source. Open a card for the details.
@@ -284,7 +269,6 @@ const Building = () => {
         {collab && (
           <div className="collab-strip">
             <div>
-              <span className="section-eyebrow">Open to partnering</span>
               <h2>{collab.name}</h2>
               <p>{collab.tagline}</p>
             </div>
