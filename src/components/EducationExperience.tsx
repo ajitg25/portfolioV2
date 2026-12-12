@@ -1,26 +1,41 @@
 import { useState } from 'react';
-import {
-  GraduationCap,
-  Briefcase,
-  Layers,
-  Check,
-  ChevronDown,
-  ChevronUp,
-  MapPin,
-  ArrowRight,
-} from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import Skills from './Skills';
 import './EducationExperience.css';
+
+/** Figures such as "10,000+ exercise videos weekly" or "500 concurrent jobs". */
+// Direct download of the resume PDF on Google Drive (the file is shared with anyone who has the link)
+const RESUME_URL = 'https://drive.google.com/uc?export=download&id=1zm9bSD2fy2BmeJRq8royQ-2BIvJD610H';
+
+const NUMBER_SOURCE =
+  '\\d[\\d,]*(?:\\.\\d+)?[+%]?(?:\\s(?:exercise videos weekly|exercise videos|concurrent jobs))?';
+
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** Bolds figures plus any key phrases listed for the role. */
+const highlight = (text: string, phrases: string[] = []) => {
+  const pattern = new RegExp(`(${[NUMBER_SOURCE, ...phrases.map(escapeRegExp)].join('|')})`, 'g');
+  return text.split(pattern).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="exp-num">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+};
+
+const roleTitle = (role: string) => role.split(',')[0];
 
 const EducationExperience = () => {
   const [showEarlierEducation, setShowEarlierEducation] = useState(false);
   const [showAllExperience, setShowAllExperience] = useState(false);
-  const [expandedRoles, setExpandedRoles] = useState<Record<number, boolean>>({});
+  // Only one role is open at a time: opening another closes the previous one.
+  const [openRole, setOpenRole] = useState<number | null>(null);
 
   const toggleRoleDetails = (index: number) => {
-    setExpandedRoles((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenRole((prev) => (prev === index ? null : index));
   };
 
   const education = [
@@ -31,7 +46,6 @@ const EducationExperience = () => {
       period: '2020 - 2024',
       grade: 'CGPA: 9.2/10',
       highlights: [
-        'Relevant Coursework: Data Structures, Algorithms, Machine Learning',
         'Active participant in hackathons and technical competitions',
         'Built projects related to computer Vision and Machine Learning',
         'Core member of Robotics club and Pentagram-The Mathematical society',
@@ -49,24 +63,12 @@ const EducationExperience = () => {
     },
   ];
 
-  const keySkills = [
-    'Python',
-    'TypeScript',
-    'SQL',
-    'AWS',
-    'Kafka',
-    'PySpark',
-    'Airflow',
-    'FastAPI',
-    'ML',
-    'Terraform',
-  ];
-
   const internships = [
     {
       role: 'SDE-2, Hinge Health',
       company: 'Hinge Health',
-      location: 'Remote',
+      location: 'Bangalore',
+      highlights: ['PySpark pipelines', 'event-driven microservices'],
       period: 'Jul 2024 - Ongoing',
       type: 'Full-time',
       description:
@@ -83,7 +85,6 @@ const EducationExperience = () => {
       technologies: [
         'PySpark',
         'Kafka',
-        'Snowflake',
         'Apache Airflow',
         'AWS',
         'ETL',
@@ -97,8 +98,8 @@ const EducationExperience = () => {
     {
       role: 'SDE Intern, Hinge Health',
       company: 'Hinge Health',
-      location: 'Remote',
-      period: 'Aug 2023 - June 2024',
+      location: 'Bangalore',
+      period: 'Aug 2023 - Jun 2024',
       type: 'Internship',
       description:
         'Developed and maintained FastAPI-based computer vision microservice processing 10,000+ exercise videos weekly for near real-time batch tracking. Architected scalable AWS infrastructure supporting multi-version CV engine deployment with auto-scaling ECS clusters handling up to 500 concurrent jobs during peak loads.',
@@ -125,7 +126,7 @@ const EducationExperience = () => {
     },
     {
       role: 'R&D Intern, SAMSUNG',
-      company: 'SAMSUNG',
+      company: 'Samsung',
       location: 'Bangalore',
       period: 'Dec 2022 - Jun 2023',
       type: 'Internship',
@@ -136,7 +137,7 @@ const EducationExperience = () => {
         'Developed Android application (Java) to scan nearby WiFi networks and push structured signal data to MongoDB in real-time',
         'Designed and implemented backend ETL service to clean and transform raw WiFi scan data',
         'Extracted relevant features and prepared high-quality datasets for model training and inference',
-        'Exposed ML model via Flask-based REST API for seamless client integration',
+        'Exposed ML model via Flask-based REST API for client integration',
         'Enabled automatic switching to best available network for high-quality connectivity',
       ],
       technologies: [
@@ -204,7 +205,7 @@ const EducationExperience = () => {
       period: 'Mar 2022 - Aug 2022',
       type: 'Hybrid Internship',
       description:
-        'First internship through college-company collaboration. Worked on cutting-edge computer vision projects for aquaculture applications, focusing on optimizing object detection models and deploying them on edge devices.',
+        'First internship through college-company collaboration. Worked on computer vision projects for aquaculture applications, focusing on optimizing object detection models and deploying them on edge devices.',
       responsibilities: [
         'Explored and compared different YOLO models and experimented with CNN-based approaches to optimize object detection performance',
         'Developed and deployed ML models on Raspberry Pi for real-time shrimp identification and disease prediction',
@@ -229,175 +230,103 @@ const EducationExperience = () => {
   return (
     <section id="internships" className="edu-exp section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Background</span>
-          <h2>Education & Experience</h2>
+        <header className="page-header">
+          <h1 className="page-title">Experience &amp; Stack</h1>
           <p className="section-description">
-            My academic background and professional journey.
+            Where I've worked, what I build with, and where I studied.
           </p>
-        </div>
+          <nav className="jump-bar" aria-label="Jump to a section">
+            <a href="#stack">Technical skills</a>
+            <span aria-hidden="true">·</span>
+            <a href="#academics">Education</a>
+          </nav>
+        </header>
 
-        <div className="edu-exp-grid">
-          {/* Left Column: Education + Key Skills */}
-          <div className="edu-exp-col">
-            <div className="col-heading">
-              <GraduationCap size={18} className="col-heading-icon" />
-              <h3>Education</h3>
-            </div>
-
-            <div className="edu-stack">
-              {visibleEducation.map((edu, index) => (
-                <div key={index} className="edu-card bento-card">
-                  <div className="edu-card-top">
-                    <div className="edu-title-block">
-                      <h4 className="edu-degree">{edu.degree}</h4>
-                      <div className="edu-school">
-                        <span>{edu.institution}</span>
-                        <span className="meta-dot">•</span>
-                        <span className="edu-loc">
-                          <MapPin size={12} />
-                          {edu.location}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="edu-meta-right">
-                      <span className="period-pill">{edu.period}</span>
-                      <span className="edu-grade">{edu.grade}</span>
-                    </div>
-                  </div>
-
-                  <ul className="edu-highlights">
-                    {edu.highlights.map((highlight, idx) => (
-                      <li key={idx} className="edu-highlight-item">
-                        <Check size={14} className="edu-check" />
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="toggle-more-btn"
-              onClick={() => setShowEarlierEducation((prev) => !prev)}
+        <div id="work" className="exp-section">
+          <div className="section-header section-header-row">
+            <h2>Work experience</h2>
+            <a
+              className="resume-link"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {showEarlierEducation ? (
-                <>
-                  <ChevronUp size={15} />
-                  <span>Hide earlier education</span>
-                </>
-              ) : (
-                <>
-                  <ChevronDown size={15} />
-                  <span>Show earlier education (Class XII)</span>
-                </>
-              )}
-            </button>
-
-            <div className="key-skills-block">
-              <div className="key-skills-header">
-                <div className="col-heading">
-                  <Layers size={18} className="col-heading-icon" />
-                  <h3>Key Skills</h3>
-                </div>
-                <a href="/skills" className="view-all-inline">
-                  <span>All skills</span>
-                  <ArrowRight size={14} />
-                </a>
-              </div>
-
-              <div className="key-skills-pills">
-                {keySkills.map((skill) => (
-                  <span key={skill} className="key-skill-pill">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+              <span className="resume-long">Download resume</span>
+              <span className="resume-short">Resume</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Right Column: Experience Timeline */}
-          <div className="edu-exp-col exp-col-bordered">
-            <div className="col-heading">
-              <Briefcase size={18} className="col-heading-icon" />
-              <h3>Experience</h3>
-            </div>
-
-            <div className="exp-timeline">
-              {visibleInternships.map((item, index) => {
-                const isExpanded = Boolean(expandedRoles[index]);
-                return (
-                  <div key={index} className="exp-timeline-item">
-                    <div className="exp-marker" aria-hidden="true">
-                      <span className="exp-dot"></span>
-                      {index < visibleInternships.length - 1 && <span className="exp-line"></span>}
-                    </div>
-
-                    <div className="exp-content">
-                      <div className="exp-row-head">
-                        <div>
-                          <h4 className="exp-role">{item.role}</h4>
-                          <div className="exp-subrow">
-                            <span>{item.company}</span>
-                            <span className="meta-dot">•</span>
-                            <span>{item.type}</span>
-                            <span className="meta-dot">•</span>
-                            <span>{item.location}</span>
-                          </div>
-                        </div>
-                        <span className="exp-period">{item.period}</span>
-                      </div>
-
-                      <p className="exp-summary">{item.description}</p>
-
-                      <button
-                        type="button"
-                        className="exp-details-toggle"
-                        onClick={() => toggleRoleDetails(index)}
-                        aria-expanded={isExpanded}
-                      >
-                        {isExpanded ? (
-                          <>
-                            <ChevronUp size={14} />
-                            <span>Hide details</span>
-                          </>
-                        ) : (
-                          <>
-                            <ChevronDown size={14} />
-                            <span>Key points & stack</span>
-                          </>
-                        )}
-                      </button>
-
-                      {isExpanded && (
-                        <div className="exp-details-panel">
-                          <ul className="exp-bullets">
-                            {item.responsibilities.map((resp, rIdx) => (
-                              <li key={rIdx} className="exp-bullet-item">
-                                <Check size={13} className="edu-check" />
-                                <span>{resp}</span>
-                              </li>
-                            ))}
-                          </ul>
-
-                          <div className="exp-tech-tags">
-                            {item.technologies.map((tech, tIdx) => (
-                              <span key={tIdx} className="badge">
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+          <ol className="exp-timeline">
+            {visibleInternships.map((item, index) => {
+              const isExpanded = openRole === index;
+              const isCurrent = index === 0;
+              return (
+                <li key={item.period} className={`exp-item${isCurrent ? ' is-current' : ''}`}>
+                  <div className="exp-meta">
+                    <span className="exp-period">{item.period.replace('-', '–')}</span>
+                    <span className="exp-where">
+                      {item.location} · {item.type}
+                    </span>
                   </div>
-                );
-              })}
-            </div>
 
+                  <article className="exp-card">
+                    <h3 className="exp-role">
+                      {roleTitle(item.role)} <span className="exp-company">@ {item.company}</span>
+                    </h3>
+
+                    <p className="exp-summary">{highlight(item.description, item.highlights)}</p>
+
+                    <button
+                      type="button"
+                      className="exp-details-toggle"
+                      onClick={() => toggleRoleDetails(index)}
+                      aria-expanded={isExpanded}
+                    >
+                      {isExpanded ? (
+                        <>
+                          <ChevronUp size={14} />
+                          <span>Hide details</span>
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown size={14} />
+                          <span className="label-long">Key points &amp; stack</span>
+                          <span className="label-short">Details</span>
+                        </>
+                      )}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="exp-details-panel">
+                        <p className="exp-summary exp-summary-in-panel">
+                          {highlight(item.description, item.highlights)}
+                        </p>
+                        <ul className="exp-bullets">
+                          {item.responsibilities.map((resp, rIdx) => (
+                            <li key={rIdx} className="exp-bullet-item">
+                              <Check size={13} className="edu-check" />
+                              <span>{resp}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="exp-tech-tags">
+                          {item.technologies.map((tech, tIdx) => (
+                            <span key={tIdx} className="badge">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="toggle-row">
             <button
               type="button"
               className="toggle-more-btn"
@@ -412,6 +341,69 @@ const EducationExperience = () => {
                 <>
                   <ChevronDown size={15} />
                   <span>Show all {internships.length} roles (IISc, G-KnowMe, Dassault)</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div id="stack" className="exp-section">
+          <Skills embedded />
+        </div>
+
+        <div id="academics" className="exp-section">
+          <div className="section-header">
+            <h2>Education</h2>
+          </div>
+
+          <div className="edu-stack">
+            {visibleEducation.map((edu) => (
+              <article key={edu.degree} className="edu-card">
+                <div className="edu-card-top">
+                  <div className="edu-title-block">
+                    <h3 className="edu-degree">{edu.degree}</h3>
+                    <div className="edu-school">
+                      <span>{edu.institution}</span>
+                      <span className="edu-loc">
+                        <MapPin size={12} />
+                        {edu.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="edu-meta-right">
+                    <span className="period-pill">{edu.period.replace('-', '–')}</span>
+                    <span className="edu-grade">{edu.grade}</span>
+                  </div>
+                </div>
+
+                <ul className="edu-highlights">
+                  {edu.highlights.map((highlight) => (
+                    <li key={highlight} className="edu-highlight-item">
+                      <Check size={14} className="edu-check" />
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div className="toggle-row">
+            <button
+              type="button"
+              className="toggle-more-btn"
+              onClick={() => setShowEarlierEducation((prev) => !prev)}
+            >
+              {showEarlierEducation ? (
+                <>
+                  <ChevronUp size={15} />
+                  <span>Hide earlier education</span>
+                </>
+              ) : (
+                <>
+                  <ChevronDown size={15} />
+                  <span>Show earlier education (Class XII)</span>
                 </>
               )}
             </button>

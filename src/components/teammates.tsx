@@ -73,11 +73,9 @@ const TeammatesCameraRoll = () => {
     <div className="teammates-section">
       <div className="container">
         <div className="teammates-header">
-          <span className="section-eyebrow">Collaborators</span>
-          <h2 className="teammates-main-title">Code Comrades</h2>
+          <h2 className="teammates-main-title">Teammates</h2>
           <p className="section-description">
-            The brilliant minds I've hacked, caffeinated, and shipped code with across various
-            competitions.
+            The people I built with at hackathons and competitions.
           </p>
         </div>
 

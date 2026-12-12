@@ -1,196 +1,272 @@
-.building-list {
+.project-grid {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.building-card {
+.project-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-row-featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-row-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   padding: 1.5rem;
 }
 
-.collaboration-card {
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+.project-card.is-featured {
+  padding: 2rem;
 }
 
-.collaboration-card .badge {
-  background: var(--bg-surface);
-  border-color: var(--accent-border);
-}
-
-.building-header {
+.project-top {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
-.building-title-group {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
+.project-icon,
+.project-icon-spacer {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
 }
 
-.project-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  border: 1px solid var(--accent-border);
+/* Logo-less projects get a plain line icon in the same 36px slot, so titles line up */
+.project-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-.collaboration-card .project-icon-box {
-  background: var(--bg-surface);
-}
-
-.building-name-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.building-role {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.building-icon-link {
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem;
-  border-radius: 6px;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.building-icon-link:hover {
-  color: var(--accent-text);
-  background: var(--bg-subtle);
-}
-
-.project-info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.2rem;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.project-role-label {
-  font-weight: 500;
-}
-
-.building-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-}
-
-.building-description {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 1rem;
-}
-
-.project-external-link {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: 1rem;
-  padding: 0.45rem 0.75rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
-.link-label {
+.project-logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  font-weight: 500;
 }
 
-.website-link {
+.project-name {
+  font-size: 1.375rem;
+  margin-bottom: 0.5rem;
+}
+
+.is-featured .project-name {
+  font-size: 1.875rem;
+}
+
+.project-tagline {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+}
+
+.is-featured .project-tagline {
+  font-size: 1.0625rem;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.project-visit {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   color: var(--accent-text);
   text-decoration: none;
-  font-weight: 500;
-  word-break: break-all;
 }
 
-.website-link:hover {
+.project-visit-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-visit:hover {
   text-decoration: underline;
 }
 
-.responsibilities-section {
-  margin-bottom: 1.15rem;
-}
-
-.section-subtitle {
-  font-size: 0.8rem;
+.project-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+  cursor: pointer;
 }
 
-.responsibilities-list {
+.project-details-toggle:hover {
+  color: var(--accent-text);
+}
+
+.project-card.is-open {
+  border-color: var(--ink);
+}
+
+/* Full-width details under the row, so no card stretches and nothing leaves a gap */
+.project-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.project-panel-intro h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-panel-intro p {
+  font-size: 0.9375rem;
+}
+
+.project-panel-list {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.75rem;
 }
 
-.responsibility-item {
+.project-panel-list li {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.9125rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
   color: var(--text-secondary);
-  line-height: 1.5;
 }
 
 .item-check {
-  color: var(--accent-text);
   flex-shrink: 0;
-  margin-top: 0.22rem;
+  margin-top: 0.25rem;
+  color: var(--sage);
 }
 
-.building-footer-row {
+.collab-strip {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.technologies-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.collab-strip h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  margin-bottom: 0.25rem;
 }
 
-.collaboration-action {
-  flex-shrink: 0;
+.collab-strip p {
+  font-size: 0.9375rem;
 }
 
-@media (max-width: 720px) {
-  .building-header {
-    flex-direction: column;
+@media (max-width: 960px) {
+  /* One column: put the opened panel directly under its own card */
+  .project-card {
+    order: calc(var(--i) * 2);
   }
 
-  .building-meta {
-    flex-wrap: wrap;
+  .project-panel {
+    order: calc(var(--i) * 2 + 1);
+  }
+
+  .project-panel {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .project-row-featured,
+  .project-row-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card.is-featured {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .collab-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .project-card,
+  .project-card.is-featured {
+    padding: 1.25rem;
+  }
+
+  .project-top {
+    margin-bottom: 1rem;
+  }
+
+  .is-featured .project-name {
+    font-size: 1.5rem;
+  }
+
+  .project-panel {
+    padding: 1.25rem;
   }
 }

@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 import Hero from './components/Hero';
 import EducationExperience from './components/EducationExperience';
-import Skills from './components/Skills';
 import Freelance from './components/Freelance';
 import Hackathons from './components/Hackathons';
 import Contact from './components/Contact';
@@ -12,6 +11,8 @@ import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
 import Creator from './components/Creator';
+import Footer from './components/Footer';
+import TopoBackground from './components/TopoBackground';
 import {
   SITE_URL,
   getRouteMeta,
@@ -112,17 +113,14 @@ function App({ initialPath }: AppProps) {
     const canonicalUrl = `${SITE_URL}${routeMeta.canonicalPath === '/' ? '/' : routeMeta.canonicalPath}`;
 
     document.title = isCreator ? 'Creator' : routeMeta.title;
-    let robots = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    if (isCreator) {
-      if (!robots) {
-        robots = document.createElement('meta');
-        robots.setAttribute('name', 'robots');
-        document.head.appendChild(robots);
-      }
-      robots.setAttribute('content', 'noindex, nofollow');
-    } else if (robots) {
-      robots.remove();
-    }
+    setMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      isCreator
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     setMetaTag('meta[name="description"]', 'name', 'description', routeMeta.description);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', routeMeta.title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', routeMeta.description);
@@ -161,8 +159,6 @@ function App({ initialPath }: AppProps) {
     switch (activeSection) {
       case 'experience':
         return <EducationExperience />;
-      case 'skills':
-        return <Skills />;
       case 'freelance':
         return <Freelance />;
       case 'hackathons':
@@ -197,9 +193,10 @@ function App({ initialPath }: AppProps) {
 
   return (
     <div className="app" onClick={handleAppClick}>
+      <TopoBackground />
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
-      {activeSection !== 'contact' && <Contact />}
+      <Footer />
       <Analytics />
     </div>
   );

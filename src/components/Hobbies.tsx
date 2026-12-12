@@ -1,16 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import {
-  PenTool,
-  Droplet,
-  Gamepad2,
-  ChessPawn,
-  Mountain,
-  Table,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Images,
-} from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import './Hobbies.css';
 import DigitalSketchbook from './DigitalSketchbook';
 import { SKETCHES } from '../data/sketches';
@@ -37,14 +26,12 @@ const Hobbies = () => {
 
   const sketching = {
     name: 'Sketching',
-    icon: <PenTool size={18} />,
     desc: 'Visualizing ideas and bringing them to life on paper, much like architectural design.',
   };
 
   const hobbies = [
     {
       name: 'Chess',
-      icon: <ChessPawn size={18} />,
       desc: 'Pattern recognition and forward thinking, the ultimate exercise in logic and strategy.',
       action: {
         text: 'Send a challenge',
@@ -53,7 +40,6 @@ const Hobbies = () => {
     },
     {
       name: 'Badminton',
-      icon: <Gamepad2 size={18} />,
       desc: 'Fast-paced strategic reactions and agility, keeping the mind sharp and active.',
       action: {
         text: 'Join in for the smashes!',
@@ -62,17 +48,14 @@ const Hobbies = () => {
     },
     {
       name: 'Swimming',
-      icon: <Droplet size={18} />,
       desc: 'Building endurance and maintaining flow state, essential for long coding sessions.',
     },
     {
       name: 'Trekking',
-      icon: <Mountain size={18} />,
       desc: 'Exploring the great outdoors, finding adventure and tranquility in nature.',
     },
     {
       name: 'Foosball',
-      icon: <Table size={18} />,
       desc: "Tabletop soccer for honing reflexes and strategic thinking, plus it's a blast!",
     },
   ];
@@ -80,22 +63,18 @@ const Hobbies = () => {
   return (
     <section id="hobbies" className="hobbies section">
       <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">Beyond Code</span>
-          <h2>Hobbies & Interests</h2>
+        <header className="page-header">
+          <h1 className="page-title">Hobbies &amp; interests</h1>
           <p className="section-description">
             Beyond the code, here's how I recharge and stay creative.
           </p>
-        </div>
+        </header>
 
         {/* Featured Sketching Horizontal Carousel Card */}
         <div className="sketching-feature-card bento-card">
           <div className="sketching-feature-top">
             <div>
-              <div className="hobby-header">
-                <div className="hobby-icon-wrapper">{sketching.icon}</div>
-                <h3 className="hobby-name">{sketching.name}</h3>
-              </div>
+              <h3 className="hobby-name">{sketching.name}</h3>
               <p className="sketching-desc">{sketching.desc}</p>
             </div>
 
@@ -138,7 +117,7 @@ const Hobbies = () => {
               >
                 <img
                   src={`/assets/sketch/${filename}`}
-                  alt={`Sketch ${idx + 1}`}
+                  alt={`Hand-drawn digital sketch ${idx + 1} by Ajit Gupta`}
                   loading="lazy"
                   className="sketch-slide-img"
                 />
@@ -147,30 +126,27 @@ const Hobbies = () => {
           </div>
         </div>
 
-        <div className="hobbies-grid grid grid-3">
-          {hobbies.map((hobby, idx) => (
-            <div key={idx} className="hobby-card bento-card">
-              <div className="hobby-header">
-                <div className="hobby-icon-wrapper">{hobby.icon}</div>
+        <ul className="hobby-list">
+          {hobbies.map((hobby) => (
+            <li key={hobby.name} className="hobby-row">
+              <div>
                 <h3 className="hobby-name">{hobby.name}</h3>
+                <p className="hobby-desc">{hobby.desc}</p>
               </div>
-
-              <p className="hobby-desc">{hobby.desc}</p>
-
               {hobby.action && (
                 <a
                   href={hobby.action.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hobby-action-btn"
+                  className="hobby-link"
                 >
                   <span>{hobby.action.text}</span>
                   <ArrowUpRight size={15} />
                 </a>
               )}
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       {galleryIndex !== null && (

@@ -4,7 +4,23 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ajitgupta.online"
+        }
+      ],
+      "destination": "https://www.ajitgupta.online/$1",
+      "permanent": true
+    },
+    {
       "source": "/education",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/skills",
       "destination": "/experience",
       "permanent": true
     },
@@ -12,12 +28,11 @@
       "source": "/internships",
       "destination": "/experience",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
