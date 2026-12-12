@@ -16,9 +16,9 @@ export const BRANDS: Brand[] = [
     name: 'Thita',
     domain: 'thita.ai',
     posts: [
+      { url: 'https://x.com/unfiltered_ajit/status/2123769610667270309' },
       { url: 'https://x.com/unfiltered_ajit/status/2061834700315070961' },
       { url: 'https://x.com/unfiltered_ajit/status/2106028889709711464' },
-      { url: 'https://x.com/unfiltered_ajit/status/2123769610667270309' },
     ],
   },
   {
