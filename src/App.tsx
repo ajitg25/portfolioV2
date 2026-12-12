@@ -10,6 +10,7 @@ import Navbar from './components/Navbar';
 import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
+import Creator from './components/Creator';
 import CreatorWall from './components/CreatorWall';
 import Footer from './components/Footer';
 import TopoBackground from './components/TopoBackground';
@@ -53,6 +54,7 @@ function App({ initialPath }: AppProps) {
   const [activePath, setActivePath] = useState(() => getInitialPath(initialPath));
 
   const routeMeta = getRouteMeta(activePath);
+  const isCreator = activePath === '/collab';
   const activeSection = routeMeta.section;
 
   const navigateTo = useCallback((nextPath: string, replace = false) => {
@@ -111,7 +113,15 @@ function App({ initialPath }: AppProps) {
     if (typeof document === 'undefined') return;
     const canonicalUrl = `${SITE_URL}${routeMeta.canonicalPath === '/' ? '/' : routeMeta.canonicalPath}`;
 
-    document.title = routeMeta.title;
+    document.title = isCreator ? 'Collab' : routeMeta.title;
+    setMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      isCreator
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     setMetaTag('meta[name="description"]', 'name', 'description', routeMeta.description);
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', routeMeta.title);
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', routeMeta.description);
@@ -126,7 +136,7 @@ function App({ initialPath }: AppProps) {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', canonicalUrl);
-  }, [routeMeta]);
+  }, [routeMeta, isCreator]);
 
   const handleAppClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
@@ -172,6 +182,17 @@ function App({ initialPath }: AppProps) {
         );
     }
   };
+
+  if (isCreator) {
+    return (
+      <div className="app" onClick={handleAppClick}>
+        <Navbar scrolled={scrolled} activeSection="home" />
+        <main className="main-content">
+          <Creator />
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="app" onClick={handleAppClick}>
