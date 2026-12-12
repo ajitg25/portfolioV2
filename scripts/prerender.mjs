@@ -122,6 +122,24 @@ ${sitemapEntries}
 `;
   await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
+  // Hidden /collab utility route (noindex, excluded from sitemap.xml)
+  const collabHtml = render('/collab');
+  let collab = template;
+  collab = replaceTagContent(collab, /<title>[\s\S]*?<\/title>/, '<title>Collab</title>');
+  collab = replaceTagContent(
+    collab,
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+    '<meta name="robots" content="noindex, nofollow" />'
+  );
+  collab = collab.replace(/\s*<link\s+rel="canonical"[^>]*>/, '');
+  collab = replaceTagContent(
+    collab,
+    /<div id="root"><\/div>/,
+    `<div id="root" data-route="/collab">${collabHtml}</div>`
+  );
+  await fs.mkdir(path.join(distDir, 'collab'), { recursive: true });
+  await fs.writeFile(path.join(distDir, 'collab', 'index.html'), collab, 'utf-8');
+
   // Real 404 page (Vercel serves 404.html with status 404 for unknown URLs)
   let notFound = template;
   notFound = replaceTagContent(notFound, /<title>[\s\S]*?<\/title>/, '<title>Page not found | Ajit Gupta</title>');

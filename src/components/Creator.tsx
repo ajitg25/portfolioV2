@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, CircleCheck, CircleX, CircleAlert, Copy, Check } from 'lucide-react';
 import { BRANDS } from '../data/creatorBrands';
-import AutofillTool from './AutofillTool';
 import './Creator.css';
 
 const CREATOR_LINKS: { name: string; url: string; status: 'good' | 'warn' | 'bad'; note?: string }[] = [
@@ -68,8 +67,6 @@ const Creator = () => {
           </li>
         ))}
       </ul>
-
-      <AutofillTool />
 
       <div className="section-header creator-brands-header">
         <h2>Brands I worked with</h2>

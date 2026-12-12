@@ -54,7 +54,7 @@ function App({ initialPath }: AppProps) {
   const [activePath, setActivePath] = useState(() => getInitialPath(initialPath));
 
   const routeMeta = getRouteMeta(activePath);
-  const isCreator = activePath === '/creator-tool';
+  const isCreator = activePath === '/collab';
   const activeSection = routeMeta.section;
 
   const navigateTo = useCallback((nextPath: string, replace = false) => {
@@ -113,7 +113,7 @@ function App({ initialPath }: AppProps) {
     if (typeof document === 'undefined') return;
     const canonicalUrl = `${SITE_URL}${routeMeta.canonicalPath === '/' ? '/' : routeMeta.canonicalPath}`;
 
-    document.title = isCreator ? 'Creator tool' : routeMeta.title;
+    document.title = isCreator ? 'Collab' : routeMeta.title;
     setMetaTag(
       'meta[name="robots"]',
       'name',

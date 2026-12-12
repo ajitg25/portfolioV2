@@ -129,69 +129,6 @@
   cursor: pointer;
 }
 
-.autofill-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
-}
-
-.autofill-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.autofill-field.is-wide {
-  grid-column: 1 / -1;
-}
-
-.autofill-field input,
-.autofill-field textarea {
-  padding: 0.6rem 0.8rem;
-  font: inherit;
-  font-weight: 400;
-  color: var(--text-primary);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-}
-
-.autofill-brands,
-.autofill-hint {
-  margin: 0.85rem 0 0;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.autofill-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.autofill-drag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 1rem;
-  font-weight: 600;
-  color: #fff;
-  background: var(--accent);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  cursor: grab;
-}
-
-@media (max-width: 720px) {
-  .autofill-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .creator-brand-item {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
