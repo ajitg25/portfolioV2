@@ -47,7 +47,7 @@ export const BRANDS: Brand[] = [
   {
     name: 'AISA',
     domain: 'aisa.one',
-    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2127354334572872188' }],
+    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2130619300558102631' }],
   },
   {
     name: 'Adaption Labs',
