@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { BRANDS } from '../data/creatorBrands';
 import './CreatorWall.css';
 
@@ -50,21 +49,6 @@ const CreatorWall = () => (
         ))}
       </div>
 
-      <ul className="creator-list">
-        {BRANDS.map((brand) => (
-          <li key={brand.name}>
-            <span className="creator-list-name">{brand.name}</span>
-            <span className="creator-list-posts">
-              {brand.posts.map((post, i) => (
-                <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer">
-                  {post.label ?? `Post ${i + 1}`}
-                  <ArrowUpRight size={13} aria-hidden="true" />
-                </a>
-              ))}
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 );
