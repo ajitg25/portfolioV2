@@ -205,13 +205,13 @@ const Hero = () => {
             </h1>
 
             <p className="hero-description">
-              I'm a Software Developer with 2+ years of experience in backend development, AWS, data
+              Software Developer with 2+ years of experience in backend development, AWS, data
               engineering, and MLOps. I build production-grade applications and optimize large-scale
               data pipelines.
             </p>
 
             <div className="hero-buttons">
-              <a href="/hackathons" className="btn btn-primary">
+              <a href="/building" className="btn btn-primary">
                 <span>View Projects</span>
                 <ArrowRight size={16} />
               </a>
@@ -224,7 +224,6 @@ const Hero = () => {
 
           <figure className="hero-visual plate">
             <div className="plate-bar plate-bar-top">
-              <span>Fig 01 // Field sketch &amp; scale</span>
               <span>SDE-2 · Hinge Health</span>
             </div>
             <div
@@ -274,7 +273,7 @@ const Hero = () => {
               <span ref={ringRef} className="hero-lens-ring" aria-hidden="true" />
             </div>
             <div className="plate-bar plate-bar-bottom">
-              <span>Stack: Python · TypeScript · AWS · PySpark · K8s</span>
+              <span>Stack: Python · TypeScript · AWS · PySpark</span>
             </div>
           </figure>
         </div>

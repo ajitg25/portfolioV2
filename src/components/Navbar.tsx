@@ -104,8 +104,6 @@ const Navbar = ({ scrolled, activeSection }: NavbarProps) => {
         </div>
 
         <div className="nav-right">
-          <div className="nav-socials">{socialLinks}</div>
-
           <button
             className={`hamburger ${isOpen ? 'open' : ''}`}
             onClick={() => setIsOpen(!isOpen)}

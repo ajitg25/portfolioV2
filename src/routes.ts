@@ -27,7 +27,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'home',
     title: 'Ajit Gupta | Software Development Engineer',
     description:
-      'Ajit Gupta — Software Development Engineer specializing in backend systems, AWS/GCP cloud infrastructure, data engineering, and machine learning.',
+      'Ajit Gupta, Software Development Engineer specializing in backend systems, AWS/GCP cloud infrastructure, data engineering, and machine learning.',
     priority: '1.0',
     changefreq: 'weekly',
   },

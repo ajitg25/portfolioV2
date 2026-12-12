@@ -30,6 +30,39 @@
   scroll-margin-top: 6rem;
 }
 
+.section-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-header-row h2 {
+  margin-bottom: 0;
+}
+
+.resume-link {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.resume-link:hover {
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.resume-short {
+  display: none;
+}
+
 .exp-section:last-child {
   margin-bottom: 0;
 }
@@ -39,21 +72,22 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  border-bottom: 1px solid var(--border-color);
 }
 
+/* Plain rows: date on the left, the role on the right, a hairline between rows */
 .exp-item {
   display: grid;
-  grid-template-columns: 11rem 1.5rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  padding-bottom: 1.5rem;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  column-gap: 2rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--border-color);
 }
 
 .exp-meta {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding-top: 1.5rem;
-  text-align: right;
 }
 
 .exp-period {
@@ -63,65 +97,27 @@
   color: var(--text-primary);
 }
 
+/* A small terracotta dot marks the current role */
+.exp-item.is-current .exp-period::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.1em;
+}
+
 .exp-where {
   font-size: 0.8125rem;
   color: var(--text-muted);
 }
 
-.exp-rail {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.exp-line {
-  position: absolute;
-  top: 1.875rem;
-  bottom: -1.5rem;
-  left: 50%;
-  width: 1px;
-  background: var(--border-strong);
-  transform: translateX(-50%);
-}
-
-.exp-dot {
-  position: relative;
-  z-index: 1;
-  width: 12px;
-  height: 12px;
-  margin-top: 1.625rem;
-  border-radius: 50%;
-  background: var(--bg-page);
-  border: 2px solid var(--sage);
-}
-
-.exp-item.is-current .exp-dot {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-  animation: exp-pulse 2.4s ease-out infinite;
-}
-
-@keyframes exp-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(217, 93, 57, 0.35);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(217, 93, 57, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(217, 93, 57, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .exp-item.is-current .exp-dot {
-    animation: none;
-  }
-}
-
 .exp-card {
-  padding: 1.5rem;
+  padding: 0;
+  /* One shared width, so the paragraph, divider, bullets and tags end on the same edge */
+  max-width: 46rem;
 }
 
 .exp-role {
@@ -139,7 +135,16 @@
   color: var(--sage);
 }
 
+.exp-summary-in-panel {
+  display: none;
+}
+
+.label-short {
+  display: none;
+}
+
 .exp-summary {
+  max-width: none;
   font-size: 0.9375rem;
   color: var(--text-secondary);
   line-height: 1.7;
@@ -210,11 +215,12 @@
 .edu-stack {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .edu-card {
-  padding: 1.5rem 2rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .edu-card-top {
@@ -257,13 +263,10 @@
 }
 
 .period-pill {
-  padding: 0.25rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
 }
 
 .edu-grade {
@@ -312,26 +315,95 @@
 }
 
 @media (max-width: 860px) {
+  .resume-long {
+    display: none;
+  }
+
+  .resume-short {
+    display: inline;
+  }
+
+  /* Phones: tighter space between sections and under their headings */
+  .page-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .exp-section {
+    margin-bottom: 2.5rem;
+  }
+
+  .exp-section .section-header {
+    margin-bottom: 1rem;
+  }
+
+  .exp-section .section-description {
+    margin-top: 0;
+  }
+
+  .exp-item {
+    padding: 1.25rem 0;
+  }
+
+  .edu-card {
+    padding: 1.25rem 0;
+  }
+
+  /* Phones: show only the role first. The paragraph moves inside "Key points & stack". */
+  .exp-card > .exp-summary {
+    display: none;
+  }
+
+  .exp-summary-in-panel {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Phones: no bullet list and no tech tags, so an opened role is just the paragraph */
+  .exp-bullets,
+  .exp-tech-tags {
+    display: none;
+  }
+
+  .label-long {
+    display: none;
+  }
+
+  .label-short {
+    display: inline;
+  }
+
+  /* Title on the left, the Details link on the same row on the right */
+  .exp-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  .exp-role {
+    margin-bottom: 0;
+  }
+
+  .exp-details-toggle {
+    margin-top: 0;
+    padding-top: 0.3rem;
+    white-space: nowrap;
+  }
+
+  .exp-details-panel {
+    grid-column: 1 / -1;
+  }
+
   .exp-item {
     grid-template-columns: 1fr;
     row-gap: 0.75rem;
   }
 
-  .exp-rail {
-    display: none;
-  }
-
   .exp-meta {
-    padding-top: 0;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.25rem 0.75rem;
-    text-align: left;
-  }
-
-  .edu-card {
-    padding: 1.5rem;
   }
 
   .edu-card-top {

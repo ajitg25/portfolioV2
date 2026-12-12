@@ -12,7 +12,6 @@ import Hobbies from './components/Hobbies';
 import Building from './components/Building';
 import Footer from './components/Footer';
 import TopoBackground from './components/TopoBackground';
-import ContactCta from './components/ContactCta';
 import {
   SITE_URL,
   getRouteMeta,
@@ -176,8 +175,6 @@ function App({ initialPath }: AppProps) {
       <TopoBackground />
       <Navbar scrolled={scrolled} activeSection={activeSection} />
       <main className="main-content">{renderContent()}</main>
-      {/* Building has its own "Let's build" strip, so it skips the generic contact banner. */}
-      {activeSection !== 'contact' && activeSection !== 'building' && <ContactCta />}
       <Footer />
       <Analytics />
     </div>

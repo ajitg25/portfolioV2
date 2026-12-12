@@ -166,18 +166,6 @@ a {
   margin-bottom: 2rem;
 }
 
-/* Blueprint eyebrow: mono, terracotta, e.g. 01 // EXPERIENCE */
-.section-eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--accent-text);
-  margin-bottom: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .section-header h2 {
   margin-bottom: 0.5rem;
 }
