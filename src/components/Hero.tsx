@@ -205,13 +205,13 @@ const Hero = () => {
             </h1>
 
             <p className="hero-description">
-              I'm a Software Developer with 2+ years of experience in backend development, AWS, data
+              Software Developer with 2+ years of experience in backend development, AWS, data
               engineering, and MLOps. I build production-grade applications and optimize large-scale
               data pipelines.
             </p>
 
             <div className="hero-buttons">
-              <a href="/hackathons" className="btn btn-primary">
+              <a href="/building" className="btn btn-primary">
                 <span>View Projects</span>
                 <ArrowRight size={16} />
               </a>

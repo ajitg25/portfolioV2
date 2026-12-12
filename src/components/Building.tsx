@@ -267,7 +267,7 @@ const Building = () => {
         <header className="page-header">
           <h1 className="page-title">Things I've built</h1>
           <p className="section-description">
-            Solo products and open source. Open a card for the details.
+            Solo products and open source.
           </p>
         </header>
 

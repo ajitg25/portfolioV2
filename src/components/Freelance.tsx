@@ -161,8 +161,7 @@ const Freelance = () => {
         <header className="page-header">
           <h1 className="page-title">What I build for clients</h1>
           <p className="section-description">
-            Backend and cloud systems for teams and agencies. Client names stay private. Open a
-            project for the details.
+            Backend and cloud systems for teams and agencies.
           </p>
         </header>
 

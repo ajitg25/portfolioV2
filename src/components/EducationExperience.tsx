@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
 import Skills from './Skills';
 import './EducationExperience.css';
 
 /** Figures such as "10,000+ exercise videos weekly" or "500 concurrent jobs". */
+// Direct download of the resume PDF on Google Drive (the file is shared with anyone who has the link)
+const RESUME_URL = 'https://drive.google.com/uc?export=download&id=1zm9bSD2fy2BmeJRq8royQ-2BIvJD610H';
+
 const NUMBER_SOURCE =
   '\\d[\\d,]*(?:\\.\\d+)?[+%]?(?:\\s(?:exercise videos weekly|exercise videos|concurrent jobs))?';
 
@@ -28,13 +31,11 @@ const roleTitle = (role: string) => role.split(',')[0];
 const EducationExperience = () => {
   const [showEarlierEducation, setShowEarlierEducation] = useState(false);
   const [showAllExperience, setShowAllExperience] = useState(false);
-  const [expandedRoles, setExpandedRoles] = useState<Record<number, boolean>>({});
+  // Only one role is open at a time: opening another closes the previous one.
+  const [openRole, setOpenRole] = useState<number | null>(null);
 
   const toggleRoleDetails = (index: number) => {
-    setExpandedRoles((prev) => ({
-      ...prev,
-      [index]: !prev[index],
-    }));
+    setOpenRole((prev) => (prev === index ? null : index));
   };
 
   const education = [
@@ -84,7 +85,6 @@ const EducationExperience = () => {
       technologies: [
         'PySpark',
         'Kafka',
-        'Snowflake',
         'Apache Airflow',
         'AWS',
         'ETL',
@@ -236,8 +236,6 @@ const EducationExperience = () => {
             Where I've worked, what I build with, and where I studied.
           </p>
           <nav className="jump-bar" aria-label="Jump to a section">
-            <a href="#work">Experience</a>
-            <span aria-hidden="true">·</span>
             <a href="#stack">Technical skills</a>
             <span aria-hidden="true">·</span>
             <a href="#academics">Education</a>
@@ -245,13 +243,23 @@ const EducationExperience = () => {
         </header>
 
         <div id="work" className="exp-section">
-          <div className="section-header">
+          <div className="section-header section-header-row">
             <h2>Work experience</h2>
+            <a
+              className="resume-link"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="resume-long">Download resume</span>
+              <span className="resume-short">Resume</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
           <ol className="exp-timeline">
             {visibleInternships.map((item, index) => {
-              const isExpanded = Boolean(expandedRoles[index]);
+              const isExpanded = openRole === index;
               const isCurrent = index === 0;
               return (
                 <li key={item.period} className={`exp-item${isCurrent ? ' is-current' : ''}`}>
@@ -283,13 +291,17 @@ const EducationExperience = () => {
                       ) : (
                         <>
                           <ChevronDown size={14} />
-                          <span>Key points &amp; stack</span>
+                          <span className="label-long">Key points &amp; stack</span>
+                          <span className="label-short">Details</span>
                         </>
                       )}
                     </button>
 
                     {isExpanded && (
                       <div className="exp-details-panel">
+                        <p className="exp-summary exp-summary-in-panel">
+                          {highlight(item.description, item.highlights)}
+                        </p>
                         <ul className="exp-bullets">
                           {item.responsibilities.map((resp, rIdx) => (
                             <li key={rIdx} className="exp-bullet-item">
