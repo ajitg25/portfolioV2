@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://www.ajitgupta.online';
-export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-image-v2.jpg`;
 
 export type SectionId =
   | 'home'
