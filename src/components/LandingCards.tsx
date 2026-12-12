@@ -28,6 +28,11 @@ const items = [
     path: '/experience',
   },
   {
+    question: 'Who has he worked with?',
+    detail: 'Brands I have made posts for on X',
+    path: '/creator',
+  },
+  {
     question: 'Does he have a life or only tech?',
     detail: 'Get to know me better, beyond the code',
     path: '/hobbies',

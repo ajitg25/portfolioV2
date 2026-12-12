@@ -10,6 +10,7 @@ import Navbar from './components/Navbar';
 import LandingCards from './components/LandingCards';
 import Hobbies from './components/Hobbies';
 import Building from './components/Building';
+import CreatorWall from './components/CreatorWall';
 import Footer from './components/Footer';
 import TopoBackground from './components/TopoBackground';
 import {
@@ -159,6 +160,8 @@ function App({ initialPath }: AppProps) {
         return <Hobbies />;
       case 'building':
         return <Building />;
+      case 'creator':
+        return <CreatorWall />;
       case 'home':
       default:
         return (
