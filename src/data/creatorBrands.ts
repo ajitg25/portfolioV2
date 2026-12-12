@@ -50,9 +50,9 @@ export const BRANDS: Brand[] = [
     posts: [{ url: 'https://x.com/unfiltered_ajit/status/2127354334572872188' }],
   },
   {
-    name: 'AITopia',
-    domain: 'aitopia.ai',
-    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2109971675131662799' }],
+    name: 'Adaption Labs',
+    domain: 'adaptionlabs.ai',
+    posts: [{ url: 'https://x.com/unfiltered_ajit/status/2127737481915445580' }],
   },
   {
     name: 'Octen',

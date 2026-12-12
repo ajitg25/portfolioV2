@@ -88,7 +88,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'creator',
     title: 'Creator on X | Ajit Gupta',
     description:
-      'Brands Ajit Gupta has made paid posts for on X (@unfiltered_ajit), including Thita, Xpoz, Octen, AITopia and Google Labs, with links to every post.',
+      'Brands Ajit Gupta has made paid posts for on X (@unfiltered_ajit), including Thita, Xpoz, Octen, Adaption Labs and Google Labs, with links to every post.',
     priority: '0.7',
     changefreq: 'monthly',
   },
