@@ -18,7 +18,11 @@ const CreatorWall = () => (
       <header className="page-header">
         <h1 className="page-title">Brands I post for</h1>
         <p className="section-description">
-          {BRANDS.length} brands, {totalPosts} paid posts on X (@unfiltered_ajit)
+          {BRANDS.length} brands, {totalPosts} paid posts on X (
+          <a href="https://x.com/unfiltered_ajit" target="_blank" rel="noopener noreferrer">
+            @unfiltered_ajit
+          </a>
+          )
         </p>
       </header>
 

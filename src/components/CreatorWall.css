@@ -2,6 +2,15 @@
   padding-top: 7rem;
 }
 
+.creator-page .section-description a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.creator-page .section-description a:hover {
+  text-decoration: underline;
+}
+
 /* The wall: X in the middle, brands on a ring around it */
 .wall {
   --r: 250px;
