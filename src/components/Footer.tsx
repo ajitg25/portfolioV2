@@ -5,6 +5,7 @@ const links = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/ajit-gupta25' },
   { label: 'X', href: 'https://x.com/unfiltered_ajit' },
   { label: 'Medium', href: 'https://medium.com/@ajitg131' },
+  { label: 'Buy me a coffee', href: 'https://buymeacoffee.com/ajit_gupta' },
   { label: 'Email', href: 'mailto:ajitg131@gmail.com' },
 ];
 

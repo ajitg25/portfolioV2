@@ -47,15 +47,6 @@ const Contact = () => {
     }
   };
 
-  const socialLinks = [
-    { name: 'GitHub', url: 'https://github.com/ajitg25' },
-    { name: 'LinkedIn', url: 'https://linkedin.com/in/ajit-gupta25' },
-    { name: 'X', url: 'https://x.com/unfiltered_ajit' },
-    { name: 'Medium', url: 'https://medium.com/@ajitg131' },
-    { name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/ajit_gupta' },
-    { name: 'Email', url: 'mailto:ajitg131@gmail.com' },
-  ];
-
   return (
     <section id="contact" className="contact section">
       <div className="container">
@@ -79,23 +70,6 @@ const Contact = () => {
             <div className="info-block">
               <h3>Quick response</h3>
               <p>I typically respond within 24 hours. Looking forward to hearing from you!</p>
-            </div>
-
-            <div className="info-block">
-              <h3>Elsewhere</h3>
-              <ul className="social-list">
-                {socialLinks.map((social) => (
-                  <li key={social.name}>
-                    <a
-                      href={social.url}
-                      target={social.url.startsWith('http') ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                    >
-                      {social.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
 
