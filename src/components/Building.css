@@ -36,6 +36,24 @@
   margin-bottom: 1.5rem;
 }
 
+.project-icon,
+.project-icon-spacer {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* Logo-less projects get a plain line icon in the same 36px slot, so titles line up */
+.project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
 .project-logo {
   display: block;
   width: 36px;

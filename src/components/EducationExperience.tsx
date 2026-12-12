@@ -45,7 +45,6 @@ const EducationExperience = () => {
       period: '2020 - 2024',
       grade: 'CGPA: 9.2/10',
       highlights: [
-        'Completed 5 internships while studying',
         'Active participant in hackathons and technical competitions',
         'Built projects related to computer Vision and Machine Learning',
         'Core member of Robotics club and Pentagram-The Mathematical society',

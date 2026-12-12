@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Check, ChevronDown, ChevronUp, ArrowRight, ExternalLink } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  ExternalLink,
+  ClipboardCopy,
+  BarChart3,
+} from 'lucide-react';
 import './Building.css';
 
 interface BuildingProject {
@@ -9,8 +17,10 @@ interface BuildingProject {
   type: string;
   link?: string;
   tagline: string;
-  /** Logo served from /public/logos; falls back to the icon. */
+  /** Logo served from /public/logos. */
   logo?: string;
+  /** Simple line icon used when a project has no logo, so every title sits on the same line. */
+  icon?: React.ReactNode;
   isCollaboration?: boolean;
   description: string;
   responsibilities: string[];
@@ -37,9 +47,9 @@ const Building = () => {
       ],
       technologies: [
         'Next.js',
-        'React',
-        'TypeScript',
         'Three.js',
+        'TypeScript',
+        'React',
         'Supabase',
         'GitHub GraphQL API',
         'Tailwind CSS',
@@ -76,6 +86,7 @@ const Building = () => {
     {
       role: 'Creator & Developer',
       name: 'LetsCopy',
+      icon: <ClipboardCopy size={18} />,
       tagline: 'Copy on one device, paste on another over WiFi. No more emailing yourself.',
       period: '2025',
       type: 'Productivity Tool',
@@ -92,6 +103,7 @@ const Building = () => {
     {
       role: 'Ideator & Developer',
       name: 'Twitter-X Analytics',
+      icon: <BarChart3 size={18} />,
       tagline: 'Engagement insights for X that usually sit behind a paywall.',
       period: '2025',
       type: 'Web Application',
@@ -201,8 +213,12 @@ const Building = () => {
               height={36}
               loading="lazy"
             />
+          ) : project.icon ? (
+            <span className="project-icon" aria-hidden="true">
+              {project.icon}
+            </span>
           ) : (
-            <span />
+            <span className="project-icon-spacer" />
           )}
           <span className="project-meta">{project.type}</span>
         </div>
