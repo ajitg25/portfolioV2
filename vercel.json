@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ajitgupta.online"
+        }
+      ],
+      "destination": "https://www.ajitgupta.online/$1",
+      "permanent": true
+    },
+    {
+      "source": "/education",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/skills",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/internships",
+      "destination": "/experience",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

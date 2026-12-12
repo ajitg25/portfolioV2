@@ -1,233 +1,302 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
+import {
+  Check,
+  ChevronDown,
+  ChevronUp,
+  ArrowRight,
+  ExternalLink,
+  ClipboardCopy,
+  BarChart3,
+} from 'lucide-react';
 import './Building.css';
 
+interface BuildingProject {
+  role: string;
+  name: string;
+  period: string;
+  type: string;
+  link?: string;
+  tagline: string;
+  /** Logo served from /public/logos. */
+  logo?: string;
+  /** Simple line icon used when a project has no logo, so every title sits on the same line. */
+  icon?: React.ReactNode;
+  isCollaboration?: boolean;
+  description: string;
+  responsibilities: string[];
+  technologies: string[];
+}
+
 const Building = () => {
-    const sectionRef = useRef<HTMLElement>(null);
+  const projects: BuildingProject[] = [
+    {
+      role: 'Creator & Developer',
+      name: 'Gitropolis',
+      logo: '/logos/gitropolis.png',
+      tagline: 'A 3D city where every GitHub developer gets a tower that grows with their commits.',
+      period: '2026',
+      type: 'Web Application',
+      link: 'https://www.gitropolis.space',
+      description:
+        'An interactive 3D developer city where every GitHub developer gets a permanent plot and a tower whose height reflects their 2026 public commits. Anyone can fly through the skyline, look up a username, read City Chat and share a tower card, all without signing in.',
+      responsibilities: [
+        'Built a Three.js city engine with instanced roads, towers, vehicles and pedestrians, plus orbit, free-fly and autopilot skyline-tour camera modes',
+        'Generated one shared, procedural city that grows outward in rings while every developer keeps the same plot, with towers that grow in place as commits increase',
+        'Pulled verified public commit counts from the GitHub GraphQL API and kept them separate from estimated data, excluding private repositories',
+        'Added optional GitHub sign-in for City Chat and per-tower guestbooks using Supabase Auth and realtime, and dynamic share cards for X',
+      ],
+      technologies: [
+        'Next.js',
+        'Three.js',
+        'TypeScript',
+        'React',
+        'Supabase',
+        'GitHub GraphQL API',
+        'Tailwind CSS',
+        'Vitest',
+      ],
+    },
+    {
+      role: 'Creator & Developer',
+      name: 'Maskit',
+      logo: '/logos/maskit.png',
+      tagline: 'Hide faces in photos and video, all in your browser. Now with anonymous stranger chat.',
+      period: '2026',
+      type: 'Web Application',
+      link: 'https://www.maskit.space',
+      description:
+        'A privacy-first tool that detects faces in images and video, tracks each person across frames and hides them with emoji, blur, pixelation or a solid cover. Everything runs in your browser with no uploads and no accounts. It now also has an anonymous one-to-one stranger chat where shared photos have faces masked before they are sent.',
+      responsibilities: [
+        'Built 100% on-device face detection and multi-person video tracking with MediaPipe Tasks Vision (WASM), keeping stable IDs through motion and occlusions',
+        'Added per-person masking (Emoji, Blur, Pixelate, Solid) with draggable and pinch-resizable emoji, adjustable confidence and manual box corrections',
+        'Export happens locally: PNG or JPEG with EXIF stripped, and MP4 or WebM through WebCodecs and Mediabunny with the original audio kept',
+        'Launched anonymous stranger chat with no sign-up and nothing stored, where photos and selfie-camera shots are face-masked before they are shared',
+        'Shipped feature, how-it-works, privacy and FAQ pages plus a blog of guides, with structured data, to be found in search',
+      ],
+      technologies: [
+        'Next.js',
+        'TypeScript',
+        'MediaPipe',
+        'Supabase',
+        'WebCodecs',
+        'Zustand',
+        'Tailwind CSS',
+      ],
+    },
+    {
+      role: 'Creator & Developer',
+      name: 'LetsCopy',
+      icon: <ClipboardCopy size={18} />,
+      tagline: 'Copy on one device, paste on another over WiFi. No more emailing yourself.',
+      period: '2025',
+      type: 'Productivity Tool',
+      description:
+        'A cross-device clipboard sync tool that removes the need to move text between devices by hand. It solves the common problem of "emailing yourself" by enabling instant copy-paste functionality across all devices connected to the same WiFi network.',
+      responsibilities: [
+        'Developed a real-time clipboard synchronization engine using Python and socket programming',
+        'Implemented a lightweight background service that monitors clipboard changes and broadcasts them to connected peers',
+        'Designed a secure local network discovery mechanism to automatically find and connect devices without manual configuration',
+        'Created a unified experience for users working across multiple ecosystems (Windows, Mac, Mobile)',
+      ],
+      technologies: ['Python', 'Networking', 'Sockets', 'Cross-platform', 'Automation'],
+    },
+    {
+      role: 'Ideator & Developer',
+      name: 'Twitter-X Analytics',
+      icon: <BarChart3 size={18} />,
+      tagline: 'Engagement insights for X that usually sit behind a paywall.',
+      period: '2025',
+      type: 'Web Application',
+      link: 'https://twitter-x-analytics.streamlit.app',
+      description:
+        'An analytics app that gives non-premium users the Twitter/X engagement metrics and performance analysis that are usually locked behind paywalls, so creators can understand their audience.',
+      responsibilities: [
+        'Built an interactive dashboard using Streamlit to visualize engagement metrics and tweet performance',
+        'Developed data processing pipelines to analyze user activity and generate actionable insights',
+        'Implemented a user-friendly interface that simplifies complex data into easy-to-understand charts and graphs',
+        'Deployed the application on Streamlit Cloud ensuring high availability and easy public access',
+      ],
+      technologies: ['Python', 'Streamlit', 'Pandas', 'Data Visualization', 'Analytics'],
+    },
+    {
+      role: 'Open Source Contributor',
+      name: 'Apache Airflow',
+      logo: '/logos/airflow.png',
+      tagline: 'Code and docs contributions to the open-source workflow scheduler.',
+      period: '2024',
+      type: 'Open Source',
+      link: 'https://github.com/apache/airflow',
+      description:
+        'Active contributor to Apache Airflow, a platform created by the community to programmatically author, schedule and monitor workflows. Contributing to the open-source ecosystem to help improve tools used by developers worldwide.',
+      responsibilities: [
+        'Contributed code improvements and bug fixes to the core repository',
+        'Collaborated with the community to discuss features and improvements',
+        'Enhanced documentation to assist new users and developers',
+      ],
+      technologies: ['Python', 'Airflow', 'Git', 'Open Source', 'CI/CD'],
+    },
+    {
+      role: 'Technical Partner',
+      name: 'Your Next Big Idea',
+      tagline: "Have an idea and need an engineer? Let's build it together.",
+      period: 'Future',
+      type: 'Collaboration',
+      isCollaboration: true,
+      description:
+        "Have a visionary idea but need the technical expertise to bring it to life? I am actively looking for partners to build impactful solutions with. Whether it's a SaaS product, an AI tool, or a mobile app, let's team up and turn your concept into reality.",
+      responsibilities: [
+        'End-to-end technical implementation of your idea',
+        'Rapid MVP development to validate market fit',
+        'Scalable architecture design for long-term growth',
+        'Collaborative problem solving and product strategy',
+      ],
+      technologies: ['Your Vision', '+', 'My Engineering', '=', 'Innovation'],
+    },
+  ];
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('fade-in-up');
-                    }
-                });
-            },
-            { threshold: 0.1 }
-        );
+  // One project open at a time; its details show in a panel under its row.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const toggle = (i: number) => setOpenIndex((prev) => (prev === i ? null : i));
 
-        if (sectionRef.current) {
-            const elements = sectionRef.current.querySelectorAll('.animate-on-scroll');
-            elements.forEach((el) => observer.observe(el));
-        }
+  const featured = projects.slice(0, 2);
+  const compact = projects.filter((p) => !p.isCollaboration).slice(2);
+  const collab = projects.find((p) => p.isCollaboration);
+  const offset = (p: BuildingProject) => projects.indexOf(p);
 
-        return () => observer.disconnect();
-    }, []);
-
-    const projects = [
-        {
-            role: 'Creator & Developer',
-            name: 'LetsCopy',
-            location: 'Remote',
-            period: '2025',
-            type: 'Productivity Tool',
-            description:
-                'A seamless cross-device clipboard synchronization tool designed to eliminate the friction of transferring text between devices. It solves the common problem of "emailing yourself" by enabling instant copy-paste functionality across all devices connected to the same WiFi network.',
-            responsibilities: [
-                'Developed a real-time clipboard synchronization engine using Python and socket programming',
-                'Implemented a lightweight background service that monitors clipboard changes and broadcasts them to connected peers',
-                'Designed a secure local network discovery mechanism to automatically find and connect devices without manual configuration',
-                'Created a unified experience for users working across multiple ecosystems (Windows, Mac, Mobile)',
-            ],
-            technologies: ['Python', 'Networking', 'Sockets', 'Cross-platform', 'Automation'],
-            logo: '📋',
-        },
-        {
-            role: 'Ideator & Developer',
-            name: 'Twitter-X Analytics',
-            location: 'Remote',
-            period: '2025',
-            type: 'Web Application',
-            link: 'https://twitter-x-analytics.streamlit.app',
-            description:
-                'An analytics platform designed to democratize access to Twitter/X insights. This tool empowers non-premium users with detailed engagement metrics and performance analysis that are typically locked behind paywalls, helping creators understand their audience better.',
-            responsibilities: [
-                'Built an interactive dashboard using Streamlit to visualize engagement metrics and tweet performance',
-                'Developed data processing pipelines to analyze user activity and generate actionable insights',
-                'Implemented a user-friendly interface that simplifies complex data into easy-to-understand charts and graphs',
-                'Deployed the application on Streamlit Cloud ensuring high availability and easy public access',
-            ],
-            technologies: ['Python', 'Streamlit', 'Pandas', 'Data Visualization', 'Analytics'],
-            logo: '📊',
-        },
-        {
-            role: 'Open Source Contributor',
-            name: 'Apache Airflow',
-            location: 'Remote',
-            period: '2024',
-            type: 'Open Source',
-            link: 'https://github.com/apache/airflow',
-            description:
-                'Active contributor to Apache Airflow, a platform created by the community to programmatically author, schedule and monitor workflows. Contributing to the open-source ecosystem to help improve tools used by developers worldwide.',
-            responsibilities: [
-                'Contributed code improvements and bug fixes to the core repository',
-                'Collaborated with the community to discuss features and improvements',
-                'Enhanced documentation to assist new users and developers',
-            ],
-            technologies: ['Python', 'Airflow', 'Git', 'Open Source', 'CI/CD'],
-            logo: '🍃',
-        },
-        {
-            role: 'Technical Partner',
-            name: 'Your Next Big Idea',
-            location: 'Global',
-            period: 'Future',
-            type: 'Collaboration',
-            isCollaboration: true,
-            description:
-                'Have a visionary idea but need the technical expertise to bring it to life? I am actively looking for partners to build impactful solutions with. Whether it\'s a SaaS product, an AI tool, or a mobile app, let\'s team up and turn your concept into reality.',
-            responsibilities: [
-                'End-to-end technical implementation of your idea',
-                'Rapid MVP development to validate market fit',
-                'Scalable architecture design for long-term growth',
-                'Collaborative problem solving and product strategy',
-            ],
-            technologies: ['Your Vision', '+', 'My Engineering', '=', 'Innovation'],
-            logo: '🤝',
-        },
-    ];
-
+  const renderPanel = (rowProjects: BuildingProject[]) => {
+    const project = rowProjects.find((p) => offset(p) === openIndex);
+    if (!project) return null;
     return (
-        <section id="building" className="building section" ref={sectionRef}>
-            <div className="container">
-                <div className="section-header animate-on-scroll">
-                    <h2>Building</h2>
-                    <p className="section-description">
-                        My solo projects and entrepreneurial endeavors
-                    </p>
-                </div>
-
-                <div className="building-list">
-                    {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            className={`building-card glass-card animate-on-scroll ${
-                                // @ts-ignore
-                                project.isCollaboration ? 'collaboration-card' : ''
-                                }`}
-                            style={{ animationDelay: `${index * 0.15}s` }}
-                        >
-                            <div className="building-header">
-                                <div className="project-logo">{project.logo}</div>
-                                <div className="building-title-section">
-                                    <h3 className="building-role">{project.name}</h3>
-                                    <div className="project-info">
-                                        <span className="project-name">{project.role}</span>
-                                        <span className="separator">•</span>
-                                        <span className="location">
-                                            <svg
-                                                width="14"
-                                                height="14"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                strokeWidth="2"
-                                            >
-                                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                                                <circle cx="12" cy="10" r="3" />
-                                            </svg>
-                                            {project.location}
-                                        </span>
-                                    </div>
-                                </div>
-                                <div className="building-meta">
-                                    <div className="period-badge">{project.period}</div>
-                                    <div className="type-badge">{project.type}</div>
-                                </div>
-                            </div>
-
-                            <p className="building-description">{project.description}</p>
-
-                            {/* @ts-ignore */}
-                            {project.link && (
-                                <div className="project-external-link">
-                                    <span className="link-label">
-                                        {/* @ts-ignore */}
-                                        {project.link.includes('github.com') ? 'Github link:' : 'Website:'}
-                                    </span>
-                                    <a
-                                        // @ts-ignore
-                                        href={project.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="website-link"
-                                    >
-                                        {/* @ts-ignore */}
-                                        {project.link}
-                                    </a>
-                                </div>
-                            )}
-
-                            <div className="responsibilities-section">
-                                <h4 className="section-subtitle">
-                                    {/* @ts-ignore */}
-                                    {project.isCollaboration ? 'What I Bring to the Table' : 'Key Features'}
-                                </h4>
-                                <ul className="responsibilities-list">
-                                    {project.responsibilities.map((responsibility, idx) => (
-                                        <li key={idx} className="responsibility-item">
-                                            <svg
-                                                width="16"
-                                                height="16"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                strokeWidth="2"
-                                            >
-                                                <polyline points="9 11 12 14 22 4" />
-                                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                                            </svg>
-                                            <span>{responsibility}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-
-                            <div className="technologies-section">
-                                <h4 className="section-subtitle">
-                                    {/* @ts-ignore */}
-                                    {project.isCollaboration ? 'The Formula' : 'Technologies Used'}
-                                </h4>
-                                <div className="technologies-list">
-                                    {project.technologies.map((tech, idx) => (
-                                        <span key={idx} className="badge">
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* @ts-ignore */}
-                            {project.isCollaboration && (
-                                <div className="collaboration-action">
-                                    <a
-                                        href="#contact"
-                                        className="btn btn-primary pulse-button"
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                                        }}
-                                    >
-                                        Let's Build It 🚀
-                                    </a>
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </section>
+      <div
+        className="project-panel"
+        style={{ '--i': offset(project) } as React.CSSProperties}
+        aria-live="polite"
+      >
+        <div className="project-panel-intro">
+          <h4>{project.name}</h4>
+          <p>{project.description}</p>
+        </div>
+        <ul className="project-panel-list">
+          {project.responsibilities.map((item) => (
+            <li key={item}>
+              <Check size={13} className="item-check" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     );
+  };
+
+  const renderCard = (project: BuildingProject, isFeatured: boolean) => {
+    const i = offset(project);
+    const isOpen = openIndex === i;
+    let linkLabel: string | null = null;
+    if (project.link) {
+      const url = new URL(project.link);
+      const host = url.host.replace(/^www\./, '');
+      linkLabel = host === 'github.com' ? url.pathname.replace(/^\//, '') : host;
+    }
+    return (
+      <article
+        key={project.name}
+        style={{ '--i': i } as React.CSSProperties}
+        className={`project-card bento-card${isFeatured ? ' is-featured' : ''}${isOpen ? ' is-open' : ''}`}
+      >
+        <div className="project-top">
+          {project.logo ? (
+            <img
+              className="project-logo"
+              src={project.logo}
+              alt=""
+              width={36}
+              height={36}
+              loading="lazy"
+            />
+          ) : project.icon ? (
+            <span className="project-icon" aria-hidden="true">
+              {project.icon}
+            </span>
+          ) : (
+            <span className="project-icon-spacer" />
+          )}
+          <span className="project-meta">{project.type}</span>
+        </div>
+
+        <h3 className="project-name">{project.name}</h3>
+        <p className="project-tagline">{project.tagline}</p>
+
+        <div className="project-tags">
+          {project.technologies.slice(0, 3).map((tech) => (
+            <span key={tech} className="badge">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="project-actions">
+          {project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-visit"
+            >
+              <span className="project-visit-text">{linkLabel}</span>
+              <ExternalLink size={13} />
+            </a>
+          )}
+          <button
+            type="button"
+            className="project-details-toggle"
+            onClick={() => toggle(i)}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            <span>{isOpen ? 'Hide details' : 'Details'}</span>
+          </button>
+        </div>
+
+      </article>
+    );
+  };
+
+  return (
+    <section id="building" className="building section">
+      <div className="container">
+        <header className="page-header">
+          <h1 className="page-title">Things I've built</h1>
+          <p className="section-description">
+            Solo products and open source.
+          </p>
+        </header>
+
+        <div className="project-grid">
+          <div className="project-row project-row-featured">
+            {featured.map((project) => renderCard(project, true))}
+            {renderPanel(featured)}
+          </div>
+          <div className="project-row project-row-compact">
+            {compact.map((project) => renderCard(project, false))}
+            {renderPanel(compact)}
+          </div>
+        </div>
+
+        {collab && (
+          <div className="collab-strip">
+            <div>
+              <h2>{collab.name}</h2>
+              <p>{collab.tagline}</p>
+            </div>
+            <a href="/contact" className="btn btn-primary">
+              <span>Let's Build It</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  );
 };
 
 export default Building;

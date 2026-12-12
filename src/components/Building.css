@@ -1,295 +1,272 @@
-.building {
-    background: linear-gradient(180deg, rgba(245, 87, 108, 0.03) 0%, rgba(0, 242, 254, 0.03) 100%);
+.project-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.building-list {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
+.project-row {
+  display: grid;
+  gap: 1.25rem;
 }
 
-.building-card {
-    opacity: 0;
-    transition: all var(--transition-normal);
+.project-row-featured {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.building-header {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: var(--spacing-md);
-    align-items: start;
-    margin-bottom: var(--spacing-md);
-    padding-bottom: var(--spacing-md);
-    border-bottom: 1px solid var(--border-color);
+.project-row-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.project-card.is-featured {
+  padding: 2rem;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-icon,
+.project-icon-spacer {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* Logo-less projects get a plain line icon in the same 36px slot, so titles line up */
+.project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
 }
 
 .project-logo {
-    width: 60px;
-    height: 60px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    background: var(--bg-card);
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-md);
-    transition: all var(--transition-normal);
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
 }
 
-.building-card:hover .project-logo {
-    transform: scale(1.1) rotate(5deg);
-    border-color: var(--primary);
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
-}
-
-.building-title-section {
-    min-width: 0;
-}
-
-.building-role {
-    font-size: 1.5rem;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-}
-
-.project-info {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    color: var(--text-secondary);
-    font-size: 1rem;
+.project-meta {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .project-name {
-    font-weight: 600;
-    color: var(--primary-light);
+  font-size: 1.375rem;
+  margin-bottom: 0.5rem;
 }
 
-.separator {
-    color: var(--text-muted);
+.is-featured .project-name {
+  font-size: 1.875rem;
 }
 
-.location {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--text-muted);
+.project-tagline {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
 }
 
-.location svg {
-    flex-shrink: 0;
+.is-featured .project-tagline {
+  font-size: 1.0625rem;
 }
 
-.building-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-end;
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.period-badge {
-    padding: 0.5rem 1rem;
-    background: rgba(102, 126, 234, 0.1);
-    border: 1px solid rgba(102, 126, 234, 0.2);
-    border-radius: var(--radius-sm);
-    color: var(--primary-light);
-    font-weight: 600;
-    font-size: 0.875rem;
-    white-space: nowrap;
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-strong);
 }
 
-.type-badge {
-    padding: 0.25rem 0.75rem;
-    background: rgba(0, 242, 254, 0.1);
-    border: 1px solid rgba(0, 242, 254, 0.2);
-    border-radius: var(--radius-sm);
-    color: var(--accent);
-    font-weight: 600;
-    font-size: 0.75rem;
-    white-space: nowrap;
+.project-visit {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-text);
+  text-decoration: none;
 }
 
-.building-description {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    margin-bottom: var(--spacing-lg);
+.project-visit-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.project-external-link {
-    margin-bottom: var(--spacing-lg);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1rem;
+.project-visit:hover {
+  text-decoration: underline;
 }
 
-.link-label {
-    color: var(--text-primary);
-    font-weight: 600;
+.project-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
 }
 
-.website-link {
-    color: var(--primary);
-    text-decoration: none;
-    transition: all var(--transition-fast);
-    border-bottom: 1px dashed var(--primary);
+.project-details-toggle:hover {
+  color: var(--accent-text);
 }
 
-.website-link:hover {
-    color: var(--primary-light);
-    border-bottom-style: solid;
+.project-card.is-open {
+  border-color: var(--ink);
 }
 
-.section-subtitle {
-    font-size: 1.125rem;
-    color: var(--text-primary);
-    margin-bottom: var(--spacing-md);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+/* Full-width details under the row, so no card stretches and nothing leaves a gap */
+.project-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
 }
 
-.section-subtitle::before {
-    content: '';
-    width: 4px;
-    height: 20px;
-    background: var(--primary-gradient);
-    border-radius: 2px;
+.project-panel-intro h4 {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
 }
 
-.responsibilities-section {
-    margin-bottom: var(--spacing-lg);
+.project-panel-intro p {
+  font-size: 0.9375rem;
 }
 
-.responsibilities-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+.project-panel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.responsibility-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
+.project-panel-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
-.responsibility-item svg {
-    color: var(--success);
-    flex-shrink: 0;
-    margin-top: 0.25rem;
+.item-check {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  color: var(--sage);
 }
 
-.technologies-section {
-    padding-top: var(--spacing-md);
-    border-top: 1px solid var(--border-color);
+.collab-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.technologies-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+.collab-strip h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  margin-bottom: 0.25rem;
 }
 
-/* Collaboration Card Styles */
-.collaboration-card {
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
-    border: 1px solid rgba(102, 126, 234, 0.3);
-    position: relative;
-    overflow: hidden;
+.collab-strip p {
+  font-size: 0.9375rem;
 }
 
-.collaboration-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: -1;
-}
+@media (max-width: 960px) {
+  /* One column: put the opened panel directly under its own card */
+  .project-card {
+    order: calc(var(--i) * 2);
+  }
 
-.collaboration-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 0 30px rgba(102, 126, 234, 0.2);
-    transform: translateY(-5px);
-}
+  .project-panel {
+    order: calc(var(--i) * 2 + 1);
+  }
 
-.collaboration-action {
-    margin-top: var(--spacing-xl);
-    display: flex;
-    justify-content: center;
-    padding-top: var(--spacing-lg);
-    border-top: 1px dashed var(--border-color);
-}
+  .project-panel {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
 
-.pulse-button {
-    animation: pulse-glow 2s infinite;
-    padding: 0.75rem 2rem;
-    font-size: 1.1rem;
-}
+  .project-row-featured,
+  .project-row-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-@keyframes pulse-glow {
-    0% {
-        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
-    }
-
-    70% {
-        box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
-    }
-}
-
-@media (max-width: 968px) {
-    .building-header {
-        grid-template-columns: 1fr;
-        gap: var(--spacing-md);
-    }
-
-    .project-logo {
-        width: 50px;
-        height: 50px;
-        font-size: 1.5rem;
-    }
-
-    .building-meta {
-        align-items: flex-start;
-    }
-
-    .building-role {
-        font-size: 1.25rem;
-    }
+  .project-card.is-featured {
+    padding: 1.5rem;
+  }
 }
 
 @media (max-width: 640px) {
-    .project-info {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
+  .collab-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
 
-    .separator {
-        display: none;
-    }
+@media (max-width: 640px) {
+  .project-card,
+  .project-card.is-featured {
+    padding: 1.25rem;
+  }
 
-    .project-external-link {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
-    }
+  .project-top {
+    margin-bottom: 1rem;
+  }
 
-    .website-link {
-        word-break: break-all;
-    }
+  .is-featured .project-name {
+    font-size: 1.5rem;
+  }
+
+  .project-panel {
+    padding: 1.25rem;
+  }
 }

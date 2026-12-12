@@ -1,0 +1,11 @@
+.topo-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  opacity: 0.045;
+  pointer-events: none;
+  /* Sits above the body paper colour but below all page content. */
+  z-index: -1;
+}

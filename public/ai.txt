@@ -1,0 +1,10 @@
+# ai.txt for www.ajitgupta.online
+# AI crawlers and assistants may read, index, summarize and cite the public pages of this site.
+# Please attribute to "Ajit Gupta" and link to https://www.ajitgupta.online/.
+
+User-Agent: *
+Allow: /
+
+# Site summary for models: https://www.ajitgupta.online/llms.txt
+# Sitemap: https://www.ajitgupta.online/sitemap.xml
+# Contact: https://www.ajitgupta.online/contact

@@ -1,85 +1,58 @@
-import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import './LandingCards.css';
 
-const LandingCards = () => {
-    const cards = [
-        {
-            emoji: '🎓',
-            question: 'Where did this guy study?',
-            subtitle: 'Educational Background',
-            id: 'education',
-            gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        },
-        {
-            emoji: '🏆',
-            question: 'Has he won any hackathons?',
-            subtitle: 'Projects & Competitions',
-            id: 'hackathons',
-            gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-        },
-        {
-            emoji: '💼',
-            question: 'What\'s his work experience?',
-            subtitle: 'Internships & Jobs',
-            id: 'internships',
-            gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-        },
-        {
-            emoji: '🏗️',
-            question: 'What is he building?',
-            subtitle: 'Solo Projects',
-            id: 'building',
-            gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-        },
-        {
-            emoji: '⚡',
-            question: 'What can he actually do?',
-            subtitle: 'Technical Skills',
-            id: 'skills',
-            gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-        },
-        {
-            emoji: '🏃‍♂️',
-            question: 'Does he has a life or only tech?',
-            subtitle: 'Hobbies & Interests',
-            id: 'hobbies',
-            gradient: 'linear-gradient(135deg, #f7971e 0%, #ffd200 100%)',
-        },
-    ];
+const items = [
+  {
+    question: 'Where did this guy study?',
+    detail: 'BMS College of Engineering',
+    path: '/experience',
+  },
+  {
+    question: 'Has he won any hackathons?',
+    detail: '10+ hackathons, national and college level',
+    path: '/hackathons',
+  },
+  {
+    question: "What's his work experience?",
+    detail: '6 roles including Hinge Health, Samsung and IISc',
+    path: '/experience',
+  },
+  {
+    question: 'What is he building?',
+    detail: "See what I'm shipping and check the progress",
+    path: '/building',
+  },
+  {
+    question: 'What can he actually do?',
+    detail: 'The tools I reach for, and what I do with them',
+    path: '/experience',
+  },
+  {
+    question: 'Does he have a life or only tech?',
+    detail: 'Get to know me better, beyond the code',
+    path: '/hobbies',
+  },
+];
 
-    return (
-        <section className="landing-cards-simple">
-            <div className="container">
-                <div className="section-header">
-                    <h2>Explore My World 🌍</h2>
-                    <p className="section-description">
-                        Click a card to navigate
-                    </p>
-                </div>
-
-                <div className="cards-grid">
-                    {cards.map((card, index) => (
-                        <a
-                            key={index}
-                            href={`#${card.id}`}
-                            className="simple-card"
-                            style={{
-                                '--card-gradient': card.gradient,
-                                textDecoration: 'none'
-                            } as React.CSSProperties}
-                        >
-                            <div className="card-content glass-card">
-                                <div className="card-emoji">{card.emoji}</div>
-                                <h3 className="card-question">{card.question}</h3>
-                                <p className="card-subtitle">{card.subtitle}</p>
-                                <div className="card-arrow">Click to View</div>
-                            </div>
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
-};
+const LandingCards = () => (
+  <section className="landing-list">
+    <div className="container">
+      <h2>Explore My World</h2>
+      <ul className="landing-items">
+        {items.map((item) => (
+          <li key={item.question}>
+            <a href={item.path} className="landing-item">
+              <span className="landing-item-text">
+                <span className="landing-question">{item.question}</span>
+                <span className="landing-detail">{item.detail}</span>
+              </span>
+              <ArrowUpRight size={16} className="landing-arrow" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
 
 export default LandingCards;

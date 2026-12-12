@@ -1,0 +1,23 @@
+# Ajit Gupta (full context)
+
+> Software Development Engineer specializing in backend systems, AWS/GCP cloud infrastructure, data engineering and machine learning. Based in India. Site: https://www.ajitgupta.online/
+
+## Experience and stack (https://www.ajitgupta.online/experience)
+Engineering roles at Hinge Health and SASMOS; B.E. at BMS College of Engineering.
+Skills: Python, TypeScript, FastAPI, NestJS, Next.js, AWS, GCP, Terraform, Databricks, PySpark, Apache Airflow, Apache Kafka, Docker, Data Engineering, Machine Learning.
+
+## Freelance (https://www.ajitgupta.online/freelance)
+Client work and production systems: multi-tenant GCP/Terraform SaaS, NestJS RBAC SQL migration tools, GitHub Actions CI/CD, AI automation.
+
+## Building and open source (https://www.ajitgupta.online/building)
+Solo products and open-source work: Maskit, Gitropolis, LetsCopy, Twitter-X Analytics, and Apache Airflow contributions.
+
+## Hackathons (https://www.ajitgupta.online/hackathons)
+Award-winning projects: SmartLens, KnowMyRecord, Thera-Buddy, PharmaBot (e-Yantra, IIT Bombay), and more.
+
+## Hobbies (https://www.ajitgupta.online/hobbies)
+Digital sketchbook, chess, badminton, swimming, trekking.
+
+## Contact (https://www.ajitgupta.online/contact)
+Open to software engineering roles, freelance projects and technical collaborations.
+Links: GitHub https://github.com/ajitg25, LinkedIn https://linkedin.com/in/ajit-gupta25, X https://x.com/unfiltered_ajit, Medium https://medium.com/@ajitg131

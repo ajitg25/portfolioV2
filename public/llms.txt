@@ -1,0 +1,13 @@
+# Ajit Gupta
+
+> Portfolio of Ajit Gupta, a Software Development Engineer specializing in backend systems, AWS/GCP cloud infrastructure, data engineering and machine learning.
+
+## Pages
+- [Full context](https://www.ajitgupta.online/llms-full.txt): all pages in one file
+- [Home](https://www.ajitgupta.online/): overview
+- [Experience & Stack](https://www.ajitgupta.online/experience): roles, education, skills
+- [Freelance](https://www.ajitgupta.online/freelance): client work and production systems
+- [Building](https://www.ajitgupta.online/building): solo products and open source
+- [Hackathons](https://www.ajitgupta.online/hackathons): competitions and awards
+- [Hobbies](https://www.ajitgupta.online/hobbies): sketchbook and interests
+- [Contact](https://www.ajitgupta.online/contact): get in touch
