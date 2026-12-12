@@ -78,6 +78,18 @@ async function main() {
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="twitter:description" content="${safeDescAttr}" />`
     );
+    if (route.path !== '/') {
+      const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: route.title.split(' | ')[0], item: canonicalUrl },
+        ],
+      };
+      const ld = JSON.stringify(crumbs).replaceAll('<', '\\u003c');
+      html = html.replace('</head>', `  <script type="application/ld+json">${ld}</script>\n</head>`);
+    }
     html = replaceTagContent(
       html,
       /<div id="root"><\/div>/,
@@ -109,6 +121,19 @@ ${sitemapEntries}
 </urlset>
 `;
   await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+  // Real 404 page (Vercel serves 404.html with status 404 for unknown URLs)
+  let notFound = template;
+  notFound = replaceTagContent(notFound, /<title>[\s\S]*?<\/title>/, '<title>Page not found | Ajit Gupta</title>');
+  notFound = replaceTagContent(notFound, /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/, '<meta name="robots" content="noindex, follow" />');
+  notFound = notFound.replace(/\s*<link\s+rel="canonical"[^>]*>/, '');
+  notFound = notFound.replace(/\s*<script type="module"[^>]*><\/script>/, '');
+  notFound = notFound.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  notFound = notFound.replace(
+    '<div id="root"></div>',
+    '<main style="font-family:system-ui,sans-serif;max-width:32rem;margin:20vh auto;padding:0 1.5rem"><h1>Page not found</h1><p>That page does not exist. <a href="/">Back to the home page</a>.</p></main>'
+  );
+  await fs.writeFile(path.join(distDir, '404.html'), notFound, 'utf-8');
 
   await fs.rm(ssrDir, { recursive: true, force: true });
   console.log(`Prerendered ${CANONICAL_ROUTES.length} routes and generated sitemap.xml`);

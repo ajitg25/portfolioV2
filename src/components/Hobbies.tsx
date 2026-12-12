@@ -117,7 +117,7 @@ const Hobbies = () => {
               >
                 <img
                   src={`/assets/sketch/${filename}`}
-                  alt={`Sketch ${idx + 1}`}
+                  alt={`Hand-drawn digital sketch ${idx + 1} by Ajit Gupta`}
                   loading="lazy"
                   className="sketch-slide-img"
                 />
