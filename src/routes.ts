@@ -8,6 +8,7 @@ export type SectionId =
   | 'building'
   | 'hackathons'
   | 'hobbies'
+  | 'creator'
   | 'contact';
 
 export interface RouteMeta {
@@ -79,6 +80,16 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     description:
       'Beyond code: digital sketchbook gallery, chess, badminton, swimming, trekking, and hobbies of Ajit Gupta.',
     priority: '0.6',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/creator',
+    canonicalPath: '/creator',
+    section: 'creator',
+    title: 'Creator on X | Ajit Gupta',
+    description:
+      'Brands Ajit Gupta has made paid posts for on X (@unfiltered_ajit), including Thita, Xpoz, Octen, AITopia and Google Labs, with links to every post.',
+    priority: '0.7',
     changefreq: 'monthly',
   },
   {
