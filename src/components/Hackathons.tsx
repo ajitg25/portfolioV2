@@ -289,30 +289,24 @@ const Hackathons = () => {
     </div>
   );
 
-  const renderCard = (project: HackathonProject, isPodium: boolean) => {
+  const renderCard = (project: HackathonProject) => {
     const isOpen = openName === project.name;
     const isFirst = project.rank === '1st';
     return (
       <article
         key={project.name}
         style={{ '--i': hackathons.indexOf(project) } as React.CSSProperties}
-        className={`hack-card bento-card${isPodium ? ' is-podium' : ''}${isFirst ? ' is-first' : ''}${
+        className={`hack-card bento-card is-podium${isFirst ? ' is-first' : ''}${
           isOpen ? ' is-open' : ''
         }`}
       >
         <div className="hack-top">
-          {isPodium ? (
-            <span className="hack-rank">{project.rank}</span>
-          ) : (
-            <span className="hack-result">{plainResult(project.position)}</span>
-          )}
+          <span className="hack-rank">{project.rank}</span>
           {renderLinks(project)}
         </div>
 
         <h3 className="hack-name">{project.name}</h3>
-        <div className="hack-event">
-          {isPodium ? `${plainResult(project.position)} · ${project.event}` : project.event}
-        </div>
+        <div className="hack-event">{`${plainResult(project.position)} · ${project.event}`}</div>
         <p className="hack-tagline">{project.tagline}</p>
 
         <button
@@ -328,12 +322,12 @@ const Hackathons = () => {
     );
   };
 
-  const renderPanel = (row: HackathonProject[]) => {
+  const renderPanel = (row: HackathonProject[], inline = false) => {
     const project = row.find((p) => p.name === openName);
     if (!project) return null;
     return (
       <div
-        className="hack-panel"
+        className={`hack-panel${inline ? ' is-inline' : ''}`}
         style={{ '--i': hackathons.indexOf(project) } as React.CSSProperties}
         aria-live="polite"
       >
@@ -372,25 +366,43 @@ const Hackathons = () => {
         <div className="hack-group">
           <h2 className="hack-group-title">Podium</h2>
           <div className="hack-row hack-row-podium">
-            {podium.map((project) => renderCard(project, true))}
+            {podium.map((project) => renderCard(project))}
             {renderPanel(podium)}
           </div>
         </div>
 
         <div className="hack-group">
           <h2 className="hack-group-title">Other highlights</h2>
-          <div className="hack-rows">
-            {[notable.slice(0, 2), notable.slice(2)].map((row) => (
-              <div
-                key={row[0].name}
-                className="hack-row hack-row-notable"
-                style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
-              >
-                {row.map((project) => renderCard(project, false))}
-                {renderPanel(row)}
-              </div>
-            ))}
-          </div>
+          <ul className="hack-list">
+            {notable.map((project) => {
+              const isOpen = openName === project.name;
+              return (
+                <li key={project.name} className={`hack-line${isOpen ? ' is-open' : ''}`}>
+                  <div className="hack-line-main">
+                    <span className="hack-result">{plainResult(project.position)}</span>
+                    <div className="hack-line-body">
+                      <h3 className="hack-name">{project.name}</h3>
+                      <div className="hack-event">{project.event}</div>
+                      <p className="hack-tagline">{project.tagline}</p>
+                    </div>
+                    <div className="hack-line-actions">
+                      {renderLinks(project)}
+                      <button
+                        type="button"
+                        className="hack-toggle"
+                        onClick={() => toggle(project.name)}
+                        aria-expanded={isOpen}
+                      >
+                        {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                        <span>{isOpen ? 'Hide details' : 'Details'}</span>
+                      </button>
+                    </div>
+                  </div>
+                  {renderPanel([project], true)}
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div className="hack-group">
