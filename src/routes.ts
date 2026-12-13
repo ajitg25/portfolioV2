@@ -38,7 +38,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'experience',
     title: 'Experience, Education & Skills | Ajit Gupta',
     description:
-      'Work experience, education and technical skills of Ajit Gupta: engineering roles at Hinge Health, SASMOS and BMS College of Engineering, plus Python, TypeScript, FastAPI, NestJS, AWS, GCP, Terraform, Databricks, PySpark, Airflow, Kafka and Docker.',
+      'Experience, education, and stack of Ajit Gupta: Hinge Health, SASMOS, BMSCE, Python, TypeScript, AWS, GCP, Terraform, Databricks, Airflow, and Kafka.',
     priority: '0.9',
     changefreq: 'monthly',
   },
@@ -48,7 +48,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'freelance',
     title: 'Freelance Projects | Ajit Gupta',
     description:
-      'Client work and production systems built by Ajit Gupta: multi-tenant GCP/Terraform SaaS, NestJS RBAC SQL migration tools, GitHub Actions CI/CD, and AI automation.',
+      'Client work and production systems by Ajit Gupta: multi-tenant GCP/Terraform SaaS, NestJS RBAC SQL migration tools, CI/CD pipelines, and AI automation.',
     priority: '0.9',
     changefreq: 'monthly',
   },
