@@ -38,7 +38,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'experience',
     title: 'Experience, Education & Skills | Ajit Gupta',
     description:
-      'Experience, education, and stack of Ajit Gupta: Hinge Health, SASMOS, BMSCE, Python, TypeScript, AWS, GCP, Terraform, Databricks, Airflow, and Kafka.',
+      'Experience, education, and stack of Ajit Gupta: Hinge Health, Samsung, IISc, BMSCE, Python, TypeScript, AWS, GCP, Terraform, Airflow, and Kafka.',
     priority: '0.9',
     changefreq: 'monthly',
   },
