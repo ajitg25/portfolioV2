@@ -3,7 +3,7 @@
 > Software Development Engineer specializing in backend systems, AWS/GCP cloud infrastructure, data engineering and machine learning. Based in India. Site: https://www.ajitgupta.online/
 
 ## Experience and stack (https://www.ajitgupta.online/experience)
-Engineering roles at Hinge Health and SASMOS; B.E. at BMS College of Engineering.
+Engineering roles at Hinge Health, Samsung and IISc; B.E. at BMS College of Engineering.
 Skills: Python, TypeScript, FastAPI, NestJS, Next.js, AWS, GCP, Terraform, Databricks, PySpark, Apache Airflow, Apache Kafka, Docker, Data Engineering, Machine Learning.
 
 ## Freelance (https://www.ajitgupta.online/freelance)
