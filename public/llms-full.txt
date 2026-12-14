@@ -10,7 +10,7 @@ Skills: Python, TypeScript, FastAPI, NestJS, Next.js, AWS, GCP, Terraform, Datab
 Client work and production systems: multi-tenant GCP/Terraform SaaS, NestJS RBAC SQL migration tools, GitHub Actions CI/CD, AI automation.
 
 ## Building and open source (https://www.ajitgupta.online/building)
-Solo products and open-source work: Maskit, Gitropolis, LetsCopy, Twitter-X Analytics, and Apache Airflow contributions.
+Solo products and open-source work: Gitropolis, Maskit, X Creator (https://xcreators.pages.dev), LetsCopy, Twitter-X Analytics, and Apache Airflow contributions.
 
 ## Hackathons (https://www.ajitgupta.online/hackathons)
 Award-winning projects: SmartLens, KnowMyRecord, Thera-Buddy, PharmaBot (e-Yantra, IIT Bombay), and more.

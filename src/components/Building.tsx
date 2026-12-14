@@ -85,6 +85,31 @@ const Building = () => {
     },
     {
       role: 'Creator & Developer',
+      name: 'X Creator',
+      logo: '/logos/xcreator.svg',
+      tagline: 'Workspace for X creators to track paid promo platforms, earnings and brand deals.',
+      period: '2026',
+      type: 'Web Application',
+      link: 'https://xcreators.pages.dev',
+      description:
+        'A full-stack workspace for X creators to track sponsorship platforms, approval statuses, paid promos and total earnings, alongside a personal directory of brand collaborations with one-click link copying and shareable public collab cards.',
+      responsibilities: [
+        'Built a paid promo platform tracker with 16 curated starter programs, approval status filters, promo counts and USD earnings totals',
+        'Added a Brands Worked With directory with automatic domain favicons, labeled X post links and one-click copying for onboarding forms',
+        'Implemented shareable public collaboration cards (/:handle/collabs) with multiple visual templates (network, grid, hub, receipt)',
+        'Secured per-user data in an isolated Supabase xcreator schema with Row-Level Security, Google OAuth and SSR prerendered routes on Cloudflare Pages',
+      ],
+      technologies: [
+        'React',
+        'TypeScript',
+        'Supabase',
+        'Vite',
+        'Google OAuth',
+        'Cloudflare Pages',
+      ],
+    },
+    {
+      role: 'Creator & Developer',
       name: 'LetsCopy',
       icon: <ClipboardCopy size={18} />,
       tagline: 'Copy on one device, paste on another over WiFi. No more emailing yourself.',
@@ -158,8 +183,8 @@ const Building = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const toggle = (i: number) => setOpenIndex((prev) => (prev === i ? null : i));
 
-  const featured = projects.slice(0, 2);
-  const compact = projects.filter((p) => !p.isCollaboration).slice(2);
+  const featured = projects.slice(0, 3);
+  const compact = projects.filter((p) => !p.isCollaboration).slice(3);
   const collab = projects.find((p) => p.isCollaboration);
   const offset = (p: BuildingProject) => projects.indexOf(p);
 

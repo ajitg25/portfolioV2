@@ -58,7 +58,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'building',
     title: 'Building & Open Source | Ajit Gupta',
     description:
-      'Solo products and open-source work by Ajit Gupta including Maskit, Gitropolis, LetsCopy, Twitter-X Analytics, and Apache Airflow contributions.',
+      'Solo products and open-source work by Ajit Gupta including Gitropolis, Maskit, X Creator, LetsCopy, Twitter-X Analytics, and Apache Airflow.',
     priority: '0.9',
     changefreq: 'weekly',
   },
