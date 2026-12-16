@@ -1,56 +1,101 @@
+import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { BRANDS } from '../data/creatorBrands';
+import {
+  XCREATOR_COLLABS_URL,
+  XCREATOR_FAVICON_URL,
+  fetchPublicCollabs,
+  type PublicCollabBrand,
+} from '../lib/xcreatorCard';
 import './CreatorWall.css';
 
-const logo = (domain: string) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
+const XCREATOR_HANDLE = 'unfiltered_ajit';
 
-const XMark = () => (
-  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
+const FALLBACK_BRANDS: PublicCollabBrand[] = BRANDS.map((b) => ({
+  name: b.name,
+  domain: b.domain,
+  posts: b.posts.length,
+}));
 
-const CreatorWall = () => (
-  <section id="creator" className="creator-page section">
-    <div className="container">
-      <header className="page-header">
-        <h1 className="page-title">Brands I&apos;ve worked with</h1>
-        <p className="section-description">
-          <a href="https://x.com/unfiltered_ajit" target="_blank" rel="noopener noreferrer">
-            @unfiltered_ajit
-          </a>
-        </p>
-      </header>
+const CreatorWall = () => {
+  const [handle, setHandle] = useState(XCREATOR_HANDLE);
+  const [brands, setBrands] = useState<PublicCollabBrand[]>(FALLBACK_BRANDS);
 
-      <div className="wall" style={{ '--n': BRANDS.length } as React.CSSProperties}>
-        <a
-          className="wall-hub"
-          href="https://x.com/unfiltered_ajit"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Ajit Gupta on X"
-        >
-          <XMark />
-        </a>
-        {BRANDS.map((brand, i) => (
-          <div key={brand.name} className="wall-node" style={{ '--i': i } as React.CSSProperties}>
-            <span className="wall-spoke" aria-hidden="true" />
-            <a
-              className="wall-brand"
-              href={brand.posts[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${brand.name}: ${brand.posts.length} post${brand.posts.length > 1 ? 's' : ''} on X`}
-            >
-              <img src={logo(brand.domain)} alt="" width={40} height={40} loading="lazy" />
-              <span>{brand.name}</span>
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchPublicCollabs(XCREATOR_HANDLE, controller.signal)
+      .then((data) => {
+        if (controller.signal.aborted || !data) return;
+        setHandle(data.handle || XCREATOR_HANDLE);
+        setBrands(data.brands);
+      })
+      .catch(() => {
+        // Keep fallback brands if network request fails
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  return (
+    <section id="creator" className="creator-page section">
+      <div className="container">
+        <header className="page-header">
+          <h1 className="page-title">Brands I&apos;ve worked with</h1>
+          <p className="section-description">
+            <a href={`https://x.com/${handle}`} target="_blank" rel="noopener noreferrer">
+              @{handle}
             </a>
-          </div>
-        ))}
-      </div>
+          </p>
+        </header>
 
-    </div>
-  </section>
-);
+        <ul className="collab-grid">
+          {brands.map((brand) => (
+            <li key={`${brand.domain}-${brand.name}`}>
+              <a
+                href={`https://${brand.domain}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="collab-card"
+              >
+                <span className="collab-card-logo">
+                  <span>{brand.name.charAt(0).toUpperCase()}</span>
+                  <img
+                    src={`${XCREATOR_FAVICON_URL}?domain=${encodeURIComponent(brand.domain)}`}
+                    alt=""
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    onLoad={(e) => {
+                      if (e.currentTarget.naturalWidth <= 16) {
+                        e.currentTarget.remove();
+                      }
+                    }}
+                    onError={(e) => e.currentTarget.remove()}
+                  />
+                </span>
+                <span className="collab-card-name">{brand.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="collab-foot">
+          <a
+            href={XCREATOR_COLLABS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="collab-source"
+          >
+            <span>xcreators.pages.dev</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default CreatorWall;

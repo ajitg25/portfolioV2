@@ -13,7 +13,7 @@ The design is called **Topographic Blueprint**: warm paper, serif headings, mono
 | `/building` | Solo products and open source, with a details panel under each row |
 | `/freelance` | Client systems, each with a short flow of how it works. Ordered from most to least complex |
 | `/hackathons` | Podium finishes, other highlights, and a plain list of the rest |
-| `/creator` | Brands I have worked with: an X mark in the middle with brand logos around it, each opening its post on X |
+| `/creator` | Brands I have worked with: live collab card fetched from X Creator (`xcreators.pages.dev/unfiltered_ajit/collabs`) |
 | `/hobbies` | Sketch carousel and gallery, plus the other hobbies |
 | `/contact` | Contact form (EmailJS) and social links |
 
@@ -57,7 +57,7 @@ src/
   components/          One component and one CSS file per page or section
   data/
     sketches.ts        File names of the sketches shown on /hobbies
-    creatorBrands.ts   Brands and post links shown on /creator
+    creatorBrands.ts   Fallback brands and post links for /creator and /collab
 scripts/prerender.mjs  Builds static HTML per route and the sitemap
 public/
   logos/               Project logos used on /building
