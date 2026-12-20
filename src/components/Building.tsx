@@ -63,6 +63,17 @@ const FUN_BUILDS: FunBuild[] = [
     repoUrl: 'https://github.com/ajitg25/gaze-tracker-generator',
     repoLabel: 'ajitg25/gaze-tracker-generator',
   },
+  {
+    name: 'Open Source Builder',
+    type: 'Community Board',
+    logo: '/logos/opensourcebuilder.svg',
+    tagline:
+      'Stuck on a side project? Post your GitHub repo with open issues and PRs for the community to vote on and push forward, plus a directory of OSS credits and sponsors.',
+    liveUrl: 'https://opensourcebuilder.pages.dev',
+    liveLabel: 'opensourcebuilder.pages.dev',
+    repoUrl: 'https://github.com/ajitg25/opensourcebuilder',
+    repoLabel: 'ajitg25/opensourcebuilder',
+  },
 ];
 
 const Building = () => {
