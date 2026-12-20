@@ -7,6 +7,8 @@ import {
   ExternalLink,
   ClipboardCopy,
   BarChart3,
+  Github,
+  Sparkles,
 } from 'lucide-react';
 import './Building.css';
 
@@ -26,6 +28,42 @@ interface BuildingProject {
   responsibilities: string[];
   technologies: string[];
 }
+
+interface FunBuild {
+  name: string;
+  type: string;
+  logo: string;
+  tagline: string;
+  liveUrl: string;
+  liveLabel: string;
+  repoUrl: string;
+  repoLabel: string;
+}
+
+const FUN_BUILDS: FunBuild[] = [
+  {
+    name: 'The Last State',
+    type: 'Daily Map Game',
+    logo: '/logos/laststate.svg',
+    tagline:
+      'Every day, everyone in your country secretly votes out one state or province. The most-voted one is eliminated until the last state stands.',
+    liveUrl: 'https://thelaststate.pages.dev',
+    liveLabel: 'thelaststate.pages.dev',
+    repoUrl: 'https://github.com/ajitg25/laststate',
+    repoLabel: 'ajitg25/laststate',
+  },
+  {
+    name: 'Gaze Tracker',
+    type: 'Browser Video Tool',
+    logo: '/logos/gaze-tracker.svg',
+    tagline:
+      "Upload a video and get it back with a gaze beam drawn from each person's eyes, head-angle stats and a top-down view. Runs entirely in your browser.",
+    liveUrl: 'https://gaze-tracker-generator.pages.dev',
+    liveLabel: 'gaze-tracker-generator.pages.dev',
+    repoUrl: 'https://github.com/ajitg25/gaze-tracker-generator',
+    repoLabel: 'ajitg25/gaze-tracker-generator',
+  },
+];
 
 const Building = () => {
   const projects: BuildingProject[] = [
@@ -179,9 +217,17 @@ const Building = () => {
     },
   ];
 
-  // One project open at a time; its details show in a panel under its row.
+  // One panel open at a time; either a project row panel or the Fun Builds collection.
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const toggle = (i: number) => setOpenIndex((prev) => (prev === i ? null : i));
+  const [funBuildsOpen, setFunBuildsOpen] = useState(false);
+  const toggle = (i: number) => {
+    setFunBuildsOpen(false);
+    setOpenIndex((prev) => (prev === i ? null : i));
+  };
+  const toggleFunBuilds = () => {
+    setOpenIndex(null);
+    setFunBuildsOpen((prev) => !prev);
+  };
 
   const featured = projects.slice(0, 3);
   const compact = projects.filter((p) => !p.isCollaboration).slice(3);
@@ -305,6 +351,93 @@ const Building = () => {
             {compact.map((project) => renderCard(project, false))}
             {renderPanel(compact)}
           </div>
+
+          <article className={`project-card bento-card fun-builds-card${funBuildsOpen ? ' is-open' : ''}`}>
+            <button
+              type="button"
+              className="fun-builds-trigger"
+              onClick={toggleFunBuilds}
+              aria-expanded={funBuildsOpen}
+              aria-controls="fun-builds-panel"
+            >
+              <div className="fun-builds-lead">
+                <span className="project-icon fun-builds-icon" aria-hidden="true">
+                  <Sparkles size={18} />
+                </span>
+                <div className="fun-builds-copy">
+                  <div className="fun-builds-title-row">
+                    <h3 className="project-name">Fun Builds</h3>
+                    <span className="project-meta">{FUN_BUILDS.length} Experiments</span>
+                  </div>
+                  <p className="project-tagline">
+                    Totally unique, playful builds shipped just for the fun of it. Click to explore live demos and repos.
+                  </p>
+                </div>
+              </div>
+
+              <div className="fun-builds-right">
+                <div className="fun-builds-preview" aria-hidden="true">
+                  {FUN_BUILDS.map((build) => (
+                    <img
+                      key={build.name}
+                      className="fun-builds-preview-logo"
+                      src={build.logo}
+                      alt=""
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+                <span className="fun-builds-toggle-label">
+                  {funBuildsOpen ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                  <span>{funBuildsOpen ? 'Hide builds' : 'Open builds'}</span>
+                </span>
+              </div>
+            </button>
+
+            {funBuildsOpen && (
+              <div id="fun-builds-panel" className="fun-builds-panel" aria-live="polite">
+                {FUN_BUILDS.map((build) => (
+                  <div key={build.name} className="fun-build-item">
+                    <div className="fun-build-top">
+                      <img
+                        className="project-logo"
+                        src={build.logo}
+                        alt=""
+                        width={36}
+                        height={36}
+                        loading="lazy"
+                      />
+                      <span className="project-meta">{build.type}</span>
+                    </div>
+                    <h4 className="fun-build-name">{build.name}</h4>
+                    <p className="fun-build-tagline">{build.tagline}</p>
+                    <div className="fun-build-links">
+                      <a
+                        href={build.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-visit"
+                      >
+                        <span className="project-visit-text">{build.liveLabel}</span>
+                        <ExternalLink size={13} />
+                      </a>
+                      <a
+                        href={build.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="fun-build-repo"
+                      >
+                        <Github size={14} />
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
         </div>
 
         {collab && (
