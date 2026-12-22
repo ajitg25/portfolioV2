@@ -85,6 +85,17 @@ const FUN_BUILDS: FunBuild[] = [
     repoUrl: 'https://github.com/ajitg25/castleclash',
     repoLabel: 'ajitg25/castleclash',
   },
+  {
+    name: 'funbuilds',
+    type: 'Game Directory',
+    logo: '/logos/funbuilds.svg',
+    tagline:
+      'An arcade for the games and odd little builds people post on X: trending by post views, a game of the day, and anyone can submit theirs.',
+    liveUrl: 'https://funbuilds.pages.dev',
+    liveLabel: 'funbuilds.pages.dev',
+    repoUrl: 'https://github.com/ajitg25/funbuilds',
+    repoLabel: 'ajitg25/funbuilds',
+  },
 ];
 
 const Building = () => {
