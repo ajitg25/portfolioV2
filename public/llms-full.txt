@@ -11,7 +11,7 @@ Client work and production systems: multi-tenant GCP/Terraform SaaS, NestJS RBAC
 
 ## Building and open source (https://www.ajitgupta.online/building)
 Solo products and open-source work: Gitropolis, Maskit, X Creator (https://xcreators.pages.dev), LetsCopy, Twitter-X Analytics, and Apache Airflow contributions.
-Fun builds: The Last State (https://thelaststate.pages.dev, https://github.com/ajitg25/laststate), Gaze Tracker (https://gaze-tracker-generator.pages.dev, https://github.com/ajitg25/gaze-tracker-generator), and Open Source Builder (https://opensourcebuilder.pages.dev, https://github.com/ajitg25/opensourcebuilder).
+Fun builds: The Last State (https://thelaststate.pages.dev, https://github.com/ajitg25/laststate), Gaze Tracker (https://gaze-tracker-generator.pages.dev, https://github.com/ajitg25/gaze-tracker-generator), Open Source Builder (https://opensourcebuilder.pages.dev, https://github.com/ajitg25/opensourcebuilder), and Boulder Wars, a daily country-vs-country 3D rocket game (https://castleclash.pages.dev, https://github.com/ajitg25/castleclash).
 
 ## Hackathons (https://www.ajitgupta.online/hackathons)
 Award-winning projects: SmartLens, KnowMyRecord, Thera-Buddy, PharmaBot (e-Yantra, IIT Bombay), and more.

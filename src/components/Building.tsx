@@ -74,6 +74,17 @@ const FUN_BUILDS: FunBuild[] = [
     repoUrl: 'https://github.com/ajitg25/opensourcebuilder',
     repoLabel: 'ajitg25/opensourcebuilder',
   },
+  {
+    name: 'Boulder Wars',
+    type: 'Daily 3D Game',
+    logo: '/logos/boulderwars.svg',
+    tagline:
+      'Two countries, two castles and a mountain of boulders. Pick a side and fire rockets over it: the most points when the day ends wins.',
+    liveUrl: 'https://castleclash.pages.dev',
+    liveLabel: 'castleclash.pages.dev',
+    repoUrl: 'https://github.com/ajitg25/castleclash',
+    repoLabel: 'ajitg25/castleclash',
+  },
 ];
 
 const Building = () => {

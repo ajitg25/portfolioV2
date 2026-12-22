@@ -58,7 +58,7 @@ export const CANONICAL_ROUTES: RouteMeta[] = [
     section: 'building',
     title: 'Building & Open Source | Ajit Gupta',
     description:
-      'Solo products, open source & fun builds by Ajit Gupta: Gitropolis, Maskit, X Creator, The Last State, Gaze Tracker, Open Source Builder, Apache Airflow.',
+      'Solo products, open source & fun builds by Ajit Gupta: Gitropolis, Maskit, X Creator, The Last State, Gaze Tracker, Open Source Builder, Boulder Wars, Apache Airflow.',
     priority: '0.9',
     changefreq: 'weekly',
   },
