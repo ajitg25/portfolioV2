@@ -181,6 +181,23 @@ const Building = () => {
     },
     {
       role: 'Creator & Developer',
+      name: 'Only Skills You Need',
+      logo: '/logos/skills.svg',
+      tagline: 'Free skills that teach AI agents to fix SEO, make launch videos, edit writing and more.',
+      period: '2026',
+      type: 'Open Source',
+      link: 'https://skills.ajitgupta.online',
+      description:
+        'A library of skills for AI coding agents, with a site to find and install them. Describe what you want your agent to do, and the site picks the matching skills. Each one installs with a single command.',
+      responsibilities: [
+        'Wrote and collected the skills while building real projects, with credit to the original authors where a skill came from someone else',
+        'Built an interactive agent on the home page that pulls in matching skills as you type a task',
+        'Set up the site to rebuild from the skill files on every push, so it always matches the GitHub repo',
+      ],
+      technologies: ['Next.js', 'TypeScript', 'React', 'Canvas', 'Neon Postgres', 'Vercel'],
+    },
+    {
+      role: 'Creator & Developer',
       name: 'LetsCopy',
       icon: <ClipboardCopy size={18} />,
       tagline: 'Copy on one device, paste on another over WiFi. No more emailing yourself.',
